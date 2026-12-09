@@ -53,6 +53,7 @@ VERIFIERS = (
     "counterexample_localnot_restriction.py",
     "kw_defect_programming_barrier.py",
     "verify_kw_reachability.py",
+    "verify_zero_defect_scan.py",
 )
 
 

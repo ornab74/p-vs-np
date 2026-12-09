@@ -1,5 +1,7 @@
 # A Hybrid CLO Contract and Elimination of Witness Oracles
 
+> **Superseding result:** [ZERO_KW_DEFECT_SCAN_BARRIER.md](ZERO_KW_DEFECT_SCAN_BARRIER.md) gives a universal linear-overhead, function-preserving zero-reached-defect wrapper, and refutes the generic hard-set-only conversion to a small robust CLO of comparable locality even when the outer circuit may be redesigned. The full CLIQUE function-specific conversion remains unproved. A useful invariant must also constrain reachability or consistency complexity.
+
 ## Status and scope
 
 This note proves an elementary substitution theorem for the hybrid target in

@@ -1,5 +1,7 @@
 # Karchmer--Wigderson Orientation Defect
 
+> **Superseding result:** [ZERO_KW_DEFECT_SCAN_BARRIER.md](ZERO_KW_DEFECT_SCAN_BARRIER.md) gives a universal linear-overhead, function-preserving zero-reached-defect wrapper, and refutes the generic hard-set-only conversion to a small robust CLO of comparable locality even when the outer circuit may be redesigned. The full CLIQUE function-specific conversion remains unproved. A useful invariant must also constrain reachability or consistency complexity.
+
 This note replaces raw NOT-gate count by a more semantic, pair-based invariant.  The invariant measures how often the standard circuit descent for a monotone function terminates at a reversed literal.
 
 The construction below is exact.  The final conversion from small defect to a bounded-locality CLO remains a separate theorem obligation.

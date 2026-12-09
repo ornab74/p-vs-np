@@ -15,11 +15,19 @@ recorded in the [theorem ledger](THEOREM_LEDGER.md).
 - [Canonical theorem ledger](THEOREM_LEDGER.md)
 - [Formal layered language and corrected same-length extraction](FORMAL_LAYERED_LANGUAGE.md)
 
-## Latest continuation: exact KW reachability compiler
+## Latest result: zero reached-path defect is not a usable invariant
+
+[ZERO_KW_DEFECT_SCAN_BARRIER.md](ZERO_KW_DEFECT_SCAN_BARRIER.md) proves a linear-size, function-preserving scan wrapper for any NNF circuit separating a monotonically separable hard pair. Its deterministic descent always returns the first correctly oriented coordinate. Even the minimum reached-path defect over equivalent representations becomes zero with additive `3N` overhead.
+
+On the original CLIQUE hard sets, a polynomial-size edge-density separator has zero defect after wrapping but cannot have a polynomial-size robust zero-locality CLO in the growing source regime. This refutes the generic T7f implication, including redesigned separators. It does not refute a theorem specifically about circuits for the full CLIQUE function or establish an unrestricted lower bound. Both reachability-neighborhood widths of the density scan family must exceed `sqrt(L_0/(2s))` by the preceding exact compiler and source distributional lower bound.
+
+The standalone scan verifier passes locally; the manifest now has 38 suites. The previous 36-suite full local report remains historical. Separate local reports and remote CI evidence are described in [verification/README.md](verification/README.md).
+
+## Previous continuation: exact KW reachability compiler
 
 - [Proof and obstruction](KW_REACHABILITY_COMPILER.md): a supplied deterministic NNF descent has an exact robust CLO compiler of size at most `2sW^2`, with `W` the maximum number of distinct nonempty reachability row (or column) neighborhoods. Its rectangle union equals the actual reversed-pair set.
 - A linear-size, globally function-preserving tagged wrapper has exponentially small defect `2^(-t)` but requires at least `2^t/c` rectangles in any cover containing all reversed pairs with locality at most `c*2^(-t)`. It has exponential row and column widths. This is a representation-specific obstruction on a changed hard domain, not a source CLIQUE lower bound.
-- The new standalone verifier passes locally. The manifest now contains 37 suites; the prior full 36-suite local report is retained unchanged. See [verification evidence](verification/README.md). The unrestricted conversion is still open.
+- The new standalone verifier passes locally. The manifest at that checkpoint contained 37 suites; the prior full 36-suite local report is retained unchanged. See [verification evidence](verification/README.md). The unrestricted conversion is still open.
 
 ## Previous completed work
 
@@ -138,7 +146,7 @@ python tools/run_verifiers.py --report verification/latest-results.json
 ```
 
 The same runner is used by [GitHub Actions](.github/workflows/proof-audit.yml).
-It runs 37 finite verifier suites and exits unsuccessfully if any suite fails.
+It runs 38 finite verifier suites and exits unsuccessfully if any suite fails.
 The committed [latest evidence](verification/latest-results.json) includes
 each script's exact hash, output, result and runtime; the
 [evidence guide](verification/README.md) explains the preserved earlier checkpoint.

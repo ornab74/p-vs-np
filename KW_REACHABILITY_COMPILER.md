@@ -1,5 +1,7 @@
 # Exact reached-pair KW compiler and diagonal-cover obstruction
 
+> **Superseding result:** [ZERO_KW_DEFECT_SCAN_BARRIER.md](ZERO_KW_DEFECT_SCAN_BARRIER.md) gives a universal linear-overhead, function-preserving zero-reached-defect wrapper, and refutes the generic hard-set-only conversion to a small robust CLO of comparable locality even when the outer circuit may be redesigned. The full CLIQUE function-specific conversion remains unproved. A useful invariant must also constrain reachability or consistency complexity.
+
 ## Status and scope
 
 This note supplies a conditional, explicit circuit-to-CLO conversion for the
@@ -15,8 +17,7 @@ The general protocol/CLO correspondence is due to Krajicek
 The construction below instead refines the explicit deterministic reach
 relations of a supplied DAG and proves robust correctness directly by
 induction. It makes no novelty claim. The unrestricted CLIQUE conversion,
-T7b, T7f (without a requirement to cover the actual reversed pairs), T7ac and
-T10 remain open or unestablished.
+T7b, T7ac and T10 remain open or unestablished. The subsequent scan barrier refutes generic T7f even without requiring a cover of actual reversed pairs; the full-function CLIQUE-specific conversion remains open.
 
 ## 1. Input and exact reach relations
 

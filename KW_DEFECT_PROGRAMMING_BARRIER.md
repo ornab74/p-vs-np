@@ -1,5 +1,7 @@
 # KW Defect Programming and the Large-Anchor Barrier
 
+> **Superseding result:** [ZERO_KW_DEFECT_SCAN_BARRIER.md](ZERO_KW_DEFECT_SCAN_BARRIER.md) gives a universal linear-overhead, function-preserving zero-reached-defect wrapper, and refutes the generic hard-set-only conversion to a small robust CLO of comparable locality even when the outer circuit may be redesigned. The full CLIQUE function-specific conversion remains unproved. A useful invariant must also constrain reachability or consistency complexity.
+
 > Continuation: [HYBRID_CLO_PROTOCOL_CONTRACT.md](HYBRID_CLO_PROTOCOL_CONTRACT.md)
 > proves that robust anchor oracles and cleanup on polynomially many listed
 > positives can all be eliminated into ordinary monotone circuitry. Polynomial

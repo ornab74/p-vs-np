@@ -1,0 +1,11 @@
+{
+  "scope": "Standalone finite verifier; not a full manifest run or asymptotic proof.",
+  "file": "tools/verify_zero_defect_scan.py",
+  "sha256": "1439eb579b55338e4dc1e8cb238a459e1fed061dacdad89ec3c7bd72545bed1f",
+  "git_blob": "206894268630f4e68ddc7e92f96009b65400a530",
+  "dependency_sha256": "57a5dfc3313db3c9f2c8e7302bfeb501b611818ac8967d6344dfa27db17a5771",
+  "python": "3.13.5",
+  "exit_code": 0,
+  "compilation": "passed",
+  "stdout": "Source n=5 k=3: wrapped nodes=122, hard pairs=150, reversed=0\nSource n=6 k=3: wrapped nodes=182, hard pairs=620, reversed=0\nSource n=7 k=3: wrapped nodes=254, hard pairs=2205, reversed=0\nSource n=8 k=4: wrapped nodes=506, hard pairs=67620, reversed=0\nAll small truth tables: 276 functions, 4240 full-cube evaluations, 4794 oriented hard pairs\nSource: 70595 hard pairs, 1024 full-cube evaluations, 2 actual monotone compilations\nPASS: zero reached-path defect is universally attainable with linear overhead\n"
+}
