@@ -60,6 +60,8 @@ VERIFIERS = (
     "verify_off_promise_reduction.py",
     "verify_source_bob_depth.py",
     "verify_oracle_support_tail.py",
+    "verify_bidirectional_oracle.py",
+    "verify_graph_input_locality.py",
 )
 
 

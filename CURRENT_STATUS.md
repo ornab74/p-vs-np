@@ -3,7 +3,15 @@
 Updated: 2026-12-09. This continuation starts from draft PR #1 at
 `18ccca371c4c73e9c147c0c8031879ca0236c422`.
 
-## Latest continuation: corrected source bound and accepting-support tails
+## Latest continuation: two-sided oracle certificates and unread-graph locality
+
+[Bidirectional oracle certificates](BIDIRECTIONAL_ORACLE_CERTIFICATES.md) prove that any supplied robust CLO on separate antichains can shrink **both** positive and negative promise sides without adding gates: choose sufficient accepting sets K(u) and rejecting zero sets Z(v), and its new locality is exactly `nu=Pr[K(u) intersects Z(v)]<=mu`. Positive overlap becomes |K(u)|, negative overlap |Z(v)|. Two exceptional oracles clip the support sizes to d and e with just four additional source-inclusive nodes; the exact locality is `nu_low+delta_+ +delta_- -delta_+delta_-`. Minimum-cardinality choices on the two sides need not minimize collision locality. The existing source theorem implies `R*nu>=1/16` for every such selector pair when the supplied CLO is below its stated size threshold.
+
+[Unread-graph locality floor](GRAPH_INPUT_LOCALITY_FLOOR.md) proves, independently of the sunflower or A_d lower bounds, that the promise-rectangle union must contain **every** hard pair with no oriented witness among the ordinary graph inputs actually read by the outer monotone circuit. This is sharp at unrestricted circuit size using explicit singleton-positive guard CLOs. For source pure-clique x onto-coloring hard pairs and t distinct read edges, exact counting gives `mu>=max(0,1-t*alpha,(binom(n,2)-t)*beta)`, where `alpha=k(k-1)/(n(n-1))*Onto(n-1,k-1)/Onto(n,k-1)` and `beta=k(k-1)/(n(n-1))*(k-1)!*(k-1)^(n-k)/Onto(n,k-1)`. Thus source locality <=1/16 forces `t>=15n(n-1)/(16k)`, independent of oracle count, depth, and overlap; zero locality forces all graph edges to be read.
+
+The two new standalone standard-library verifiers passed locally: 453 robust guarded DAGs and 6,795 bidirectional clipping checks; 82,508 source hard pairs, 2,097 edge-support checks and 400 sharpness constructions. Both uploaded scripts match their locally tested Git blob hashes. The full manifest now has **46 suites**. This remains a restricted representation analysis: no full-CLIQUE unrestricted circuit to useful robust CLO conversion has been established, and P vs NP remains open.
+
+## Previous continuation: corrected source bound and accepting-support tails
 
 [The new proof and source-exponent audit](ORACLE_SUPPORT_SPARSIFICATION_AND_EXPONENT_AUDIT.md) identifies a meaningful disagreement: the **2018 journal CLO theorem statement** prints `n^{Omega(sqrt(k/d))}`, but its displayed **proof** and the later **2019 revised arXiv theorem** support only `n^{Omega(sqrt(k)/d)}`. The earlier upgrade of the KW Bob-branching consequence was therefore **withdrawn**. For logarithmic-depth low-defect descents the supported bound is `B>=0.5 log_2(k)-O(1)`, rather than the unsupported coefficient one. The exact universal-scan depth identity remains unchanged. The source's `e^d*s` notation uses e for **oracle count**, not Euler's constant.
 
