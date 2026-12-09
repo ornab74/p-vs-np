@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "scope": "Standalone finite saturation regression, not a full-suite run or a proof of an asymptotic separation.",
+  "file": "tools/verify_negative_rejection_saturation.py",
+  "python": "3.13.5",
+  "sha256": "cc7b50db489c10d5debb1c640185f6c29a50506f37acc565734e89c394a66b3a",
+  "git_blob": "f97073c0197bb208a2574df83de31fc07fa792d9",
+  "compilation": "passed",
+  "exit_code": 0,
+  "coverage": {
+    "indicator_families": 1254,
+    "ordinary_monotone_DAGs": 288,
+    "ordinary_hard_input_evaluations": 156960,
+    "sunflower_replacements": 270,
+    "positive_acceptance_above_actual_loss": 243,
+    "nonconstant_cases": 144,
+    "source_robust_CLOs": 30,
+    "fixed_guards": 660,
+    "negative_label_checks": 4467,
+    "source_CLO_hard_input_evaluations": 122544,
+    "profile_counting_inequalities": 12832,
+    "large_parameter_arithmetic_cases": 32
+  },
+  "stdout": "Indicator families: 1254; ordinary DAGs: 288; hard-input evaluations: 156960\nSunflower replacements: 270; gamma>A cases: 243, nonconstant: 144\nSource robust CLOs: 30; fixed guards: 660; label checks: 4467; hard-input evaluations: 122544\nNegative-profile mass and subset-count inequalities: 12832\nLarge-parameter sufficient arithmetic: 32 cases\nPASS: negative rejection saturation and profile concentration\n"
+}

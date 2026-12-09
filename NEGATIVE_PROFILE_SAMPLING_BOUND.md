@@ -1,5 +1,7 @@
 # Negative certificate profiles: a weighted sampling lower bound
 
+> **Stronger subsequent result:** [NEGATIVE_REJECTION_SATURATION.md](NEGATIVE_REJECTION_SATURATION.md) gives a disjoint-indicator saturation bound and strengthens the half-mass negative-profile count to exponential in a small power of n for growing k and fixed polynomial size. The finite weighted sampling theorem below retains its independent hypotheses and remains valid.
+
 ## Status and hypotheses
 
 This note uses the exact collision-locality identity in
