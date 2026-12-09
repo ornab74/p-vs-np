@@ -340,6 +340,32 @@ Nothing here transforms unrestricted circuits into robust CLOs. Even a small
 approximation error is separate from exact pointwise separation. The central
 unrestricted representation implication remains open.
 
+### Concrete source-domain consequence
+
+The distributional premise in Section 6 is now available for the source
+CLIQUE measures in
+[SOURCE_DISTRIBUTIONAL_MONOTONE_BOUND.md](SOURCE_DISTRIBUTIONAL_MONOTONE_BOUND.md).
+For `n>=2^256`, `5<=k<=n^(1/4)` and ordinary monotone size at most
+`n^(floor(sqrt(k))/16)`, total conditional error is at least `1/4`. It follows
+that a robust source CLO in that size regime has minimum-cover cost at least
+`1/4` and `R*mu>=1/16`, with no `A_d` assumption. This uses a proved
+distributional corollary of the directional approximation method, rather than
+inferring average-case hardness directly from exact separation.
+
+On the repository's nonconstant-coloring domain, the same note uses the
+existing admissible-oracle extension to restrict to the source measure. With
+`r_ret=Pr[onto given nonconstant]`, it obtains the necessary bounds
+`R*mu_nc>=r_ret/16` and `s*mu_nc>=r_ret/16` in the same size and parameter
+range. The ordinary full-domain error lower bound is `r_ret/4`; the stronger
+linear retained-mass factor in the locality bound comes from restricting the
+robust CLO before applying the source theorem.
+
+The conclusion is specific to its hard measures. The
+[tagged small-base construction](TAGGED_SMALL_BASE_CLEANUP_BARRIER.md) has one
+oracle and exponentially small locality on different uniform hard sets, while
+exact monotone separation remains hard. The original source-distribution
+hypothesis cannot be dropped.
+
 ## 7. Implementation and finite verification
 
 `tools/verify_oracle_fixing.py` exports:

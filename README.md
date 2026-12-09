@@ -19,6 +19,28 @@ recorded in the [theorem ledger](THEOREM_LEDGER.md).
 
 | Result | Reference |
 |---|---|
+| The classical directional approximation method gives an explicit source CLIQUE distributional bound: total conditional error is at least `1/4` when `n>=2^256`, `5<=k<=n^(1/4)` and ordinary monotone size is at most `n^(floor(sqrt(k))/16)`. | [Source distributional bound](SOURCE_DISTRIBUTIONAL_MONOTONE_BOUND.md) |
+| In that regime, a robust source CLO must satisfy `R*mu>=1/16` and `s*mu>=1/16`, without a positive-overlap assumption. | [Fixing consequence](SOURCE_DISTRIBUTIONAL_MONOTONE_BOUND.md#5-consequence-for-constant-fixing-without-an-overlap-assumption) |
+| A generic tagged domain has a one-node base with exponentially small error and a five-node robust CLO, yet exact monotone separation retains the original hard pair's complexity. | [Small-base cleanup barrier](TAGGED_SMALL_BASE_CLEANUP_BARRIER.md) |
+| A false-positive-free base accepting a noticeable fraction of symmetric positives can be amplified to exact separation by OR-ing permuted copies. Small robust source CLOs consequently need nearly complete positive promise coverage. | [One-sided symmetry cleanup](ONE_SIDED_SYMMETRY_CLEANUP.md) |
+| A positive acceptance gap over every negative orbit permits exact threshold amplification; negative orbit masses explain why global error alone does not supply the gap. | [Orbitwise symmetry amplification](ORBITWISE_SYMMETRY_AMPLIFICATION.md) |
+
+The source distributional premise is obtained from the directional estimates
+in Krajicek--Oliveira's proof, with a self-contained sunflower construction
+and explicit conditioning. Exact separation alone is not used to infer it.
+The finite quantitative formula also applies outside the deliberately
+conservative asymptotic threshold above.
+
+The tagged counterexample changes the domain and measure. It refutes a generic
+small-base cleanup theorem while the source bound excludes an already-small,
+highly accurate ordinary monotone base in its stated regime. Symmetry gives
+positive cleanup results under its additional pointwise or orbitwise
+hypotheses. The unrestricted representation step remains open.
+
+## Literal and shared repair checkpoint
+
+| Result | Reference |
+|---|---|
 | On the source CLIQUE hard sets, every useful safe term needs its full clique, and every useful safe clause needs every nonedge of its negative. | [Literal repair rigidity](CLIQUE_REPAIR_CERTIFICATE_RIGIDITY.md) |
 | An explicit threshold family has an exponential optimal literal-repair cut but a polynomial shared exact repair, even though individual certificates are rigid. | [Shared threshold repair](SHARED_THRESHOLD_REPAIR.md) |
 | A rare monochromatic negative family requires a superpolynomial standalone monotone filter accepting all positive cliques; the projection lower bound allows arbitrary DAG sharing. | [Negative cleanup hardness](MONOCHROMATIC_NEGATIVE_CLEANUP_HARDNESS.md) |
@@ -92,7 +114,7 @@ python tools/run_verifiers.py --report verification-results.json
 ```
 
 The same runner is used by [GitHub Actions](.github/workflows/proof-audit.yml).
-It runs 28 finite verifier suites and exits unsuccessfully if any suite fails.
+It runs 32 finite verifier suites and exits unsuccessfully if any suite fails.
 The pinning verifier covers 98,304 exhaustive small instances plus nine targeted
 regressions, including pre-existing restrictions and affine hashes. Its decision
 oracle enumerates witnesses; it is a reference checker, not a polynomial-time
@@ -122,18 +144,18 @@ candidate; it does not generate one efficiently. A protocol route also has to
 control consistency sets and every feasible bad leaf, not only the terminal of
 one deterministic descent.
 
-The fixing theorem makes two possible follow-up obligations precise:
-approximation needs both small `R*mu` and a separately justified distributional
-lower bound, while exact simulation needs a controlled repair, supplied for
-example by a polynomial literal-cost cut or an explicitly small shared DAG. A
-published exact-separation lower bound does not automatically supply the
-distributional hypothesis.
+The source distributional premise for oracle fixing is now proved in an
+explicit regime. The remaining approximation route would need a representation
+derived from unrestricted circuits with size below that threshold and
+`R*mu<1/16`. The product bound alone does not rule out polynomial oracle count
+at constant locality. A bounded-overlap route must still meet the published
+lower bound's separate hypotheses.
 
-The latest results rule out treating those quantities interchangeably. Safe
-literal rigidity does not prohibit sharing, rare exception families can still
-have hard standalone repairs, and optimizing actual fixed-circuit error is a
-different problem from computing the minimum-cut certificate. None of these
-facts constructs the missing representation from unrestricted circuits.
+Exact cleanup still needs structure: a controlled literal budget, a compact
+shared repair, or the proved symmetry conditions can suffice. The tagged
+construction shows that an arbitrarily accurate small monotone base is not
+enough on general domains. These results preserve the distinction between
+source measures, changed distributions, and unrestricted Boolean circuits.
 
 ## Historical material
 

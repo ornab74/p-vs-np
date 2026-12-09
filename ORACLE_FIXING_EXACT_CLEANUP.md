@@ -276,3 +276,30 @@ A small value of `tau_cost` is a sufficient exact-simulation budget. A more
 compact shared repair can also suffice. Neither follows automatically from
 small probability mass, and a large value of this particular cut is not a
 general impossibility certificate.
+
+## 8. Cleanup from an already-small base
+
+The next checkpoint supplies distinct answers with their exact hypotheses:
+
+- [Tagged hard slices](TAGGED_SMALL_BASE_CLEANUP_BARRIER.md) refute a generic
+  small-base theorem: a one-node ordinary base has exponentially small error
+  on uniform antichain hard sides, while every exact monotone separator
+  inherits the original CLIQUE hardness. This changes the hard domain.
+- [One-sided symmetry](ONE_SIDED_SYMMETRY_CLEANUP.md) gives an exact repair
+  when a base rejects all negatives and accepts a noticeable fraction of a
+  positive-transitive domain. OR-ing suitably permuted copies preserves
+  soundness and covers every positive.
+- [Orbitwise amplification](ORBITWISE_SYMMETRY_AMPLIFICATION.md) handles a
+  two-sided base when its positive acceptance exceeds acceptance on every
+  negative orbit by a useful gap. A threshold of relabeled copies is exact.
+  Small global error alone does not imply this orbitwise hypothesis.
+- [The source distributional bound](SOURCE_DISTRIBUTIONAL_MONOTONE_BOUND.md)
+  excludes an ordinary monotone base with total error below `1/4` and size at
+  most `n^(floor(sqrt(k))/16)` on the source measures for `n>=2^256` and
+  `5<=k<=n^(1/4)`. The finite quantitative formula is stated separately.
+
+The symmetry constructions first give nonuniform circuit existence; finding
+and validating the relabelings on succinctly specified huge hard sets is not
+claimed to be an efficient unrestricted-circuit compiler. All these results
+concern ordinary monotone bases. They do not supply such a base from a circuit
+with arbitrary negations.

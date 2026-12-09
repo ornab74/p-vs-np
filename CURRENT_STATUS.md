@@ -1,24 +1,30 @@
 # Current Research Status
 
 Updated: 2026-12-09. This continuation starts from draft PR #1 at
-`d1bbaf454005e88f596c733bc0d8b4e045dd9308`.
+`e053718cb2cfb10037c75819910aff891c0a5405`.
 
 ## Outcome
 
-The latest work resolves four questions about the oracle-fixing and exact-repair
-constructions. Source CLIQUE terms and clauses are individually rigid, but an
-explicit threshold example shows that shared computations can reduce an
-exponential literal budget to a polynomial repair. A separate CLIQUE projection
-proves hardness for specific standalone safe repairs even when sharing is
-allowed. Finally, exact optimization of the supplied circuit's actual error is
-NP-complete on an explicitly described finite model, although minimum cut still
-optimizes its rectangle-only error certificate in polynomial time.
+The distributional premise previously left conditional in the oracle-fixing
+route is now proved for the source CLIQUE measures in an explicit parameter
+and size regime. A self-contained sunflower approximation argument gives
+total conditional error at least `1/4` for ordinary monotone circuits of
+size at most `n^(floor(sqrt(k))/16)`, when `n>=2^256` and
+`5<=k<=n^(1/4)`. Consequently a robust source CLO in that size regime has
+`R*mu>=1/16` and `s*mu>=1/16`, without an overlap assumption.
 
-These statements concern different objects and domains. The threshold and
-Vertex Cover constructions are not source CLIQUE instances. The standalone
-CLIQUE repair lower bound does not assume a cheap base approximation making the
-specified errors. None of the results constructs the missing representation
-from an unrestricted small circuit.
+The supplied-small-base cleanup question also has sharper answers. A tagged
+uniform-domain counterexample has a one-node accurate base but hard exact
+monotone separation. On symmetric source domains, a false-positive-free base
+can instead be amplified by OR-ing relabeled copies. A two-sided base can be
+amplified when it has a useful acceptance gap over every negative orbit.
+All-zero and all-one fixing yield necessary positive and negative-orbit
+promise coverage conditions for small robust source CLOs.
+
+The distributional bound concerns ordinary monotone circuits and the exact
+source measures. It does not apply automatically to unrestricted circuits or
+to the changed tagged distribution. None of these results constructs the
+missing representation from an unrestricted small circuit.
 
 The unrestricted separation `NP not subseteq P/poly` remains unproved. There is
 no numerical ranking rubric or research-completion scorecard in the repository.
@@ -26,6 +32,32 @@ Finite verification pass rates and the status of mathematical implications are
 reported separately.
 
 ## Latest completed statements
+
+| Topic | Current result | Scope or remaining condition |
+|---|---|---|
+| Finite distributional formula | For sunflower parameters `ell,p`, a size-`s` ordinary monotone circuit has positive error at least `1-A` or negative error at least `eta-B`, with explicit exact formulas for `A,B,eta`. | The directional approximation construction works for circuits already making errors. Negative loss is divided by the exact onto probability. |
+| Source constant-error bound | Total conditional error is at least `1/4` for `n>=2^256`, `5<=k<=n^(1/4)`, and `s<=n^(floor(sqrt(k))/16)`. | Equal-prior error is at least `1/8`. The deliberately conservative explicit threshold is not an optimized finite-size claim. |
+| CLO size-locality consequence | In that regime a robust source CLO has minimum rectangle-cover cost at least `1/4`, `R*mu>=1/16`, and after pruning unused oracles `s*mu>=1/16`. | No `A_d` assumption. Polynomial oracle count at constant locality can still satisfy this necessary inequality. |
+| Nonconstant-measure consequence | With retained source mass `r_ret=P(onto given nonconstant)`, ordinary error is at least `r_ret/4`, and a robust original-domain CLO obeys `R*mu_nc>=r_ret/16` and `s*mu_nc>=r_ret/16`. | Same source parameter/size range. The stronger linear retained-mass factor uses the proved admissible-oracle extension before restriction, rather than squaring a full-domain error estimate. |
+| Generic small-base barrier | A one-node ordinary base has error `2^(-t)` on lifted uniform antichain hard sets; a five-node robust CLO has one oracle and locality `4^(-t)`. Exact monotone complexity lies between the original value `L` and `L+4`. | With `t` equal to original input width, error is exponentially small in lifted width. The hard domain changes; the original source measure is not used. |
+| One-sided symmetry cleanup | A base rejecting all negatives and accepting fraction `p>0` of positive-transitive `U` becomes exact using at most `ceil((ln(M)+1)/p)` relabeled copies. | `M` is the positive count. The construction first gives nonuniform circuit existence; explicit-domain greedy search does not give a succinct unrestricted compiler. |
+| Positive promise coverage | All-zero fixing implies `1-kappa<=(s+1)(ln(M)+2)/(L+1)` on positive antichains with the symmetry property. | In the growing source regime, a polynomial outer circuit must cover all but `n^(-Omega(sqrt(k)))` of the positives with its promises. Coverage alone is not locality or overlap. |
+| Orbitwise two-sided cleanup | A positive acceptance gap `gamma` over every negative orbit gives exact threshold amplification with `T=O(log(M)/gamma^2)` copies and size at most `T*s+2+2*T^2`. | Here `M` counts both hard sides. A tiny full negative orbit can have acceptance one despite small global false-positive probability. |
+| Negative promise coverage | All-one fixing and an AND of relabeled copies imply that some negative orbit has promise-union coverage at least `1-(s+1)(ln(V_count)+2)/(L+1)`, truncated below at zero. | Negative antichains use literal promise sides; general domains require downward closures. A rare orbit prevents converting this to a global negative-mass bound. |
+
+Proofs and executable constructions are in
+[SOURCE_DISTRIBUTIONAL_MONOTONE_BOUND.md](SOURCE_DISTRIBUTIONAL_MONOTONE_BOUND.md),
+[TAGGED_SMALL_BASE_CLEANUP_BARRIER.md](TAGGED_SMALL_BASE_CLEANUP_BARRIER.md),
+[ONE_SIDED_SYMMETRY_CLEANUP.md](ONE_SIDED_SYMMETRY_CLEANUP.md), and
+[ORBITWISE_SYMMETRY_AMPLIFICATION.md](ORBITWISE_SYMMETRY_AMPLIFICATION.md).
+
+The distributional argument uses the classical directional estimates stated
+in Krajicek--Oliveira, Lemmas 5--6, and writes out the sunflower mechanism,
+conditioning and exponent estimates. It does not infer average-case hardness
+from an exact-separation theorem alone. No novelty claim is made for the
+approximation method, hard-slice padding, or symmetry amplification.
+
+## Literal and shared repair checkpoint
 
 | Topic | Current result | Scope or remaining condition |
 |---|---|---|
@@ -50,7 +82,8 @@ The earlier rainbow projection also gives rare positive families requiring
 large standalone corrections that reject every source negative. Both signs
 therefore have hard safe-repair examples, without relying on unshared term or
 clause counts. This does not settle repair complexity when starting with a
-specified small base circuit.
+specified small base circuit. The newer statements above address that
+additional hypothesis with distinct generic and source-domain results.
 
 ## Oracle-fixing and exact-cleanup checkpoint
 
@@ -62,7 +95,7 @@ specified small base circuit.
 | Closure qualification | A single original promise can have locality `4^{-(N-1)}` while forcing a whole coordinate function; either constant has error one. | General-domain bounds use forced-closure locality, which is one in this example. |
 | Original-domain transfer | For nonconstant-coloring inputs, fixing gives error at most `min(1,delta+sqrt(R*mu_nc))`, with a stronger retained-mass form. | Robust restriction uses the existing extension lemma. Retained negative weights keep mass `r=1-delta`; no division by `r` is needed in the square root. |
 | Exact cleanup | Positive terms and negative clauses repair the fixed circuit, giving size at most `s+N+tau_cost`. | Costs are positive Hamming weights and negative missing-bit counts. The optimum is for this repair certificate, not for arbitrary equivalent circuits. |
-| Lower-bound consequences | Distributional hardness implies `R*mu>=epsilon^2`; an exact lower bound instead requires `s+N+tau_cost>=L_min`. | The first is conditional on a separately proved distributional lower bound. Neither obtains an unrestricted representation theorem. |
+| Lower-bound consequences | Distributional hardness implies `R*mu>=epsilon^2`; an exact lower bound instead requires `s+N+tau_cost>=L_min`. | The source distributional premise is now supplied in the explicit latest regime. Neither consequence obtains an unrestricted representation theorem. |
 
 Proofs and reference implementations are in
 [RECTANGLE_VERTEX_COVER.md](RECTANGLE_VERTEX_COVER.md),
@@ -103,7 +136,7 @@ restricted-CLO lower bound in Theorem 2. These established results are credited
 explicitly. Reproducing the upper construction is not presented as a new
 unrestricted lower bound.
 
-The new negative-filter projection uses that paper's Theorem 2 with no oracles
+The earlier negative-filter projection uses that paper's Theorem 2 with no oracles
 to inherit the residual ordinary monotone lower bound. The actual-error
 optimization result reduces the standard NP-complete Vertex Cover problem,
 called Node Cover in Karp's
@@ -153,9 +186,9 @@ circuit with few NOT gates. That function-level normalization remains open.
 
 ## Verification scope
 
-The completed local run passed all 28 finite verifier suites, and all tools
+The completed local run passed all 32 finite verifier suites, and all tools
 compiled. The runner and each executed script match their recorded SHA-256
-hashes. Reproduce that run with:
+hashes. Reproduce the manifest with:
 
 ```bash
 python -m compileall -q tools
@@ -170,12 +203,26 @@ manifest. The checks are finite reference checks, not asymptotic proofs.
 
 | Suite | Checked finite scope |
 |---|---|
+| Directional source approximation | Actual sunflower approximators on 90 ordinary DAG instances and 8,020 hard-graph evaluations; 368 truncation events and 24 replacements; 285 independently enumerated sunflower gains, including 225 sharp cases. Large-regime arithmetic avoids constructing huge coloring domains. |
+| Tagged small base | 27 generic tagged pairs and six CLIQUE pairs; exact robustness, uniform errors and locality, minimum covers, and payload restrictions. All 20 three-bit monotone functions are lifted and restricted. Large cases construct only the five-node outer DAG and check width/exponent arithmetic. |
+| One-sided symmetry | 18 small monotone/shared bases and 27 sound CLIQUE bases; 258 enumerated permutation tuples, 210 exact stopping bounds, and 22 robust zero-fixing examples. Full-cube and hard-domain checks are distinguished in the note. |
+| Orbitwise symmetry | Exact orbit masses under onto and nonconstant measures, balanced permutation images, actual threshold and AND amplification DAGs, rational tail estimates, a rare-orbit obstruction, and general-domain closure qualifications. |
+
+All four notes received independent proof and implementation review. A tagged
+verification-scope sentence was corrected to distinguish full-payload checks
+from the larger hard-input checks. General asymptotic statements rely on the
+written proofs and exact hypotheses.
+
+### Retained literal and shared repair checks
+
+| Suite | Checked finite scope |
+|---|---|
 | Source literal rigidity | Six source domains; 7,696 positive target/support pairs, 11,748 negative target/support pairs, 282 and 898 opposite-side omission witnesses, and all 144 repair families at `n=4,k=3`. Includes a non-onto counterexample. |
 | Shared threshold repair | Eight small domains, all 656 cube inputs, and 1,344 omitted-literal witnesses. Constructs three larger DAG families at widths 16, 32 and 64, with exact arithmetic and 24 selected input evaluations. |
 | Negative-filter projection | Six finite cases, 12 exact locality formulas, 12 weighted contraction/monochromatic-graph bijections, 23 positive projections, 582 onto-coloring projections, and 3,264 all-residual-graph clique-number identities. Includes non-prefix anchors, `s=1` and `N=k`. |
 | Actual-error optimization | All 71 nonempty labeled graphs on two through four vertices, 1,068 constant assignments and 346 thresholds; 12 weighted instances, 216 assignments and 58 thresholds. Checks robustness, locality, exact error formulas, certificate gaps and a different easy exact separator. |
 
-All four new notes were independently reviewed against their implementations.
+All four notes in that checkpoint were independently reviewed against their implementations.
 The threshold review identified one missing explicit check for the zero-fixed
 error set; that assertion was added before integration.
 
@@ -242,13 +289,18 @@ The published lower bound is `n^{Omega(sqrt(k)/d)}` under its stated locality,
 a useful exponent after accounting for `d`. A protocol route must bound
 consistency-set communication and every feasible bad leaf.
 
-The approximation route would additionally need small `R*mu` and a separately
-proved distributional monotone lower bound. The exact cleanup route needs an
-explicit polynomial repair, which could be supplied by a polynomial
-gate-cost cut or a smaller shared construction. Neither follows from an
-unrestricted circuit merely because its error mass is small. A large literal
-cut is not by itself a general circuit lower bound, and an exact monotone
-separation lower bound must not be treated as a distributional one.
+The approximation route now has a proved distributional premise on the source
+measures. To use it for the main program one must still derive a robust
+representation from unrestricted circuits with size in the stated range and
+`R*mu<1/16`. The inequality alone does not exclude polynomial oracle count at
+constant locality. A different distribution needs its own transfer argument.
+
+Exact cleanup needs an explicit small repair or the proved symmetry conditions.
+The tagged counterexample refutes a generic theorem even for an already-small
+highly accurate ordinary base. The source distributional theorem instead
+excludes such an ordinary base in its stated accuracy and size regime. Neither
+result converts an unrestricted circuit into a monotone base. A large literal
+cut still cannot by itself lower-bound arbitrary shared repair size.
 
 The canonical ledger keeps T7b, T7f, T7ac and T10 open or unestablished. The
 simulation and cleanup theorems start with a robust CLO; they do not discharge
