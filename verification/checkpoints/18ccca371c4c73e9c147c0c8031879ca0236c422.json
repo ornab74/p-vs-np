@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "completed_at_utc": "2026-12-09T10:29:17.257798+00:00",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "runner_sha256": "f78a8a726e053509ff869f55c6d369cb0be311c92e416d009b028f0e649d2329",
+  "scope": "Finite regression checks; no asymptotic or P-vs-NP proof claim.",
+  "passed": 32,
+  "total": 32,
+  "all_passed": true,
+  "checks": [
+    {
+      "file": "tools/minimal_orientation.py",
+      "status": "passed",
+      "sha256": "c46f9234d9a60f50bfb988600b842b51893bf2d2dfcd9014dca45ce4c5352101",
+      "exit_code": 0,
+      "stdout": "minimal orientation verifier: PASS\n",
+      "stderr": "",
+      "seconds": 0.021
+    },
+    {
+      "file": "tools/orientation_vertex_support.py",
+      "status": "passed",
+      "sha256": "8697745e4099c2b9ac871a270b84888421de274547954bbbc93372945f9b9900",
+      "exit_code": 0,
+      "stdout": "orientation vertex-support verifier: PASS\n",
+      "stderr": "",
+      "seconds": 0.036
+    },
+    {
+      "file": "tools/kw_orientation_defect.py",
+      "status": "passed",
+      "sha256": "0c5b3bd4077808b32a86716b9eb610e80fb09837fe23e26c5a6615693de80741",
+      "exit_code": 0,
+      "stdout": "KW orientation-defect verifier: PASS (hard pairs=4, reversed pairs=1, baseline defect=0.000000, programmed defect=0.250000)\n",
+      "stderr": "",
+      "seconds": 0.041
+    },
+    {
+      "file": "tools/orientation_mass_spike.py",
+      "status": "passed",
+      "sha256": "a4de0fb8b2af9806abc70c2a04d1d15c3a8c732af414420a633854b7c904858c",
+      "exit_code": 0,
+      "stdout": "n=8\nminimal_orientation_support=8\ndirectional_masses=[0.0078125, 0.0078125, 0.0078125, 0.0078125, 0.0078125, 0.0078125, 0.0078125, 0.0078125]\nedge_audit_rejection=0.0078125\nexpected=0.0078125\nverified\n",
+      "stderr": "",
+      "seconds": 0.025
+    },
+    {
+      "file": "tools/certificate_margin_check.py",
+      "status": "passed",
+      "sha256": "773c9a6de56f7a4a0d914b87b8a24efb3c7d8185a8c5141b979eb6f4fbdb35c5",
+      "exit_code": 0,
+      "stdout": "n=1: verified 2 nonconstant functions\nn=2: verified 14 nonconstant functions\nn=3: verified 254 nonconstant functions\nspike n=2: C0=1, C1=2, orientation_weight=2, mass=0.5\nspike n=3: C0=1, C1=3, orientation_weight=3, mass=0.25\nspike n=4: C0=1, C1=4, orientation_weight=4, mass=0.125\nspike n=5: C0=1, C1=5, orientation_weight=5, mass=0.0625\nspike n=6: C0=1, C1=6, orientation_weight=6, mass=0.03125\n",
+      "stderr": "",
+      "seconds": 0.051
+    },
+    {
+      "file": "tools/certificate_clo_locality.py",
+      "status": "passed",
+      "sha256": "127a37263b32b9e7b67039293a4e531b626e90ff03e5117e8896f05fadbc75a2",
+      "exit_code": 0,
+      "stdout": "exact locality mu_e = 0.524049143903\nbrute-force locality = 0.524049143903\nverified\n",
+      "stderr": "",
+      "seconds": 0.037
+    },
+    {
+      "file": "tools/witness_template_locality.py",
+      "status": "passed",
+      "sha256": "fa708ce447c87ab6a4769bd016ea699be2ff2f3ec96f036d42c0237ccaacbdc8",
+      "exit_code": 0,
+      "stdout": "n=5 k=3 s=2: locality=0.140000000000\nn=6 k=4 s=2: locality=0.132231404959\nn=6 k=4 s=3: locality=0.021487603306\ncomplete edge cover and A_d collapse verified\n",
+      "stderr": "",
+      "seconds": 0.03
+    },
+    {
+      "file": "tools/anchor_design_check.py",
+      "status": "passed",
+      "sha256": "4941f0a412ae1d5faf191e20120a2e192d2d1eb4d12a31e536fedd2245b8d27e",
+      "exit_code": 0,
+      "stdout": "n=6 k=3 d=1 s=2 anchors=3 load=1 exact=0.29032258 union_bound=0.29032258 automatic=0.50000000\nn=7 k=4 d=1 s=3 anchors=2 load=1 exact=0.02511774 union_bound=0.02511774 automatic=0.33333333\nn=8 k=4 d=2 s=2 anchors=4 load=2 exact=0.27596393 union_bound=0.28545288 automatic=0.66666667\nn=8 k=5 d=2 s=2 anchors=4 load=2 exact=0.33031627 union_bound=0.35707746 automatic=0.50000000\nall bounded-load anchor checks passed\n",
+      "stderr": "",
+      "seconds": 2.256
+    },
+    {
+      "file": "tools/verify_layered_pinning.py",
+      "status": "passed",
+      "sha256": "a4570a04b1649fa2069b7f974bcd37197a2befc0b6c8a6e13f628f5d985b194b",
+      "exit_code": 0,
+      "stdout": "two singleton layers (all one-bit local truth tables): 65,536 exhaustive instances PASS\n2x1 layers (all TOP/BOT local tables): 32,768 exhaustive instances PASS\nmask/hash/boundary regressions: 9 PASS\nexact vertex-pinning checks: 360,448 PASS\nexact assignment-pinning checks: 131,072 PASS\ntotal extraction checks: 98,304 PASS (2,584 YES, 95,720 NO)\nsame-length query serialization, unchanged hash, original-mask preservation, query bounds: PASS\nScope: finite implementation checks; the decision oracle uses exhaustive search.\n",
+      "stderr": "",
+      "seconds": 6.871
+    },
+    {
+      "file": "tools/verify_distribution_transfer.py",
+      "status": "passed",
+      "sha256": "49865abf08b4292ddc225cb3f8b309c546e8bcbf3adaa2eed049ac4b4f6dbda9",
+      "exit_code": 0,
+      "stdout": "exact coloring cases=6; event-conditioning checks=24\noracle-extension valuations: candidates=128, monotone=65; full-cube extensions checked=65 (auxiliary n=4,k=4 case)\nexact probability checks inside the lower-bound parameter range=3\nnonconstant-to-surjective distribution transfer: PASS\n",
+      "stderr": "",
+      "seconds": 0.06
+    },
+    {
+      "file": "tools/verify_hybrid_clo_protocol.py",
+      "status": "passed",
+      "sha256": "f20eebe5c05e6be6f38e7c4c883105ee39c1b6a04cba4b057b61116e491934cb",
+      "exit_code": 0,
+      "stdout": "hard sets: 4 positive cliques, 7 negative graphs\nrobust hard-input oracle assignments checked: 22\nrectangle certificate nodes checked: 17\ninvalid oracle-leaf certificate: rejected\nhybrid substitutions checked on all 64 graph inputs\nremaining oracles: 0; remaining oracle locality: 0\npath defect: 0\nnatural feasible-leaf error: 2/7\nPASS: finite hybrid-CLO contract checks (not an unrestricted lower-bound proof)\n",
+      "stderr": "",
+      "seconds": 0.032
+    },
+    {
+      "file": "tools/verify_robust_clo.py",
+      "status": "passed",
+      "sha256": "5781cb987c8e900e845c2be6afc181b36afd5f90e3cddecc0f72ce24ad7a5605",
+      "exit_code": 0,
+      "stdout": "one-oracle exhaustive comparisons: targets=21, cases=3440, robust=869\ntwo-oracle exhaustive comparisons: cases=10752, robust=2087\nfull global monotone-oracle enumeration agrees in all 14192 cases\nevery failed case returned admissible total monotone countermodel functions\nclosure/invalid-certificate/invalid-circuit regressions: 5\nsurjective CLIQUE antichain rectangles checked: 2048\nrobust CLO characterization and complete finite certificates: PASS\nScope: checking supplied finite representations, not unrestricted circuit synthesis.\n",
+      "stderr": "",
+      "seconds": 0.91
+    },
+    {
+      "file": "tools/verify_guard_clo.py",
+      "status": "passed",
+      "sha256": "f3cc00bb1fe85b9e6b36b6b840be9a38329321142d1d54dad7809b5bc7ef690f",
+      "exit_code": 0,
+      "stdout": "n=4 k=3 s=2 onto: guards=3, nodes=11, locality=4/7, robust=PASS\nn=4 k=3 s=2 nonconstant: guards=3, nodes=11, locality=4/7, robust=PASS\nn=5 k=4 s=2 onto: guards=3, nodes=11, locality=19/25, robust=PASS\nn=5 k=4 s=2 nonconstant: guards=3, nodes=11, locality=27/40, robust=PASS\nn=6 k=4 s=3 onto: guards=10, nodes=59, locality=3/10, robust=PASS\nn=6 k=4 s=3 nonconstant: guards=10, nodes=59, locality=27/121, robust=PASS\nn=6 k=5 s=3 onto: guards=4, nodes=25, locality=37/65, robust=PASS\nn=6 k=5 s=3 nonconstant: guards=4, nodes=25, locality=128/341, robust=PASS\nn=6 k=5 s=4 onto: guards=5, nodes=49, locality=16/65, robust=PASS\nn=6 k=5 s=4 nonconstant: guards=5, nodes=49, locality=32/341, robust=PASS\nn=5 k=4 s=4 onto: guards=5, nodes=49, locality=0, robust=PASS\nn=5 k=4 s=4 nonconstant: guards=5, nodes=49, locality=0, robust=PASS\nordered mixed guards: active terms 3 -> 4; locality 19/25 -> 3/5; robust=PASS\nanalytic parameter check n=625 k=5 s=5: factor-two bound=0\nanalytic parameter check n=65536 k=16 s=11: factor-two bound=0.012598375\nanalytic parameter check n=100000000 k=100 s=30: factor-two bound=0.014745884\nconstructed guard CLOs=14; worst-oracle input checks=999\nadditional pointwise oracle assignments=6691; invalid-construction regressions=7\ncomplete-checker audits=14; closure certificates=14; surjective literal-promise certificates=8\nlarge-regime arithmetic checks=3\nPASS: published guard construction reproduced; unrestricted compression remains open.\n",
+      "stderr": "",
+      "seconds": 0.155
+    },
+    {
+      "file": "tools/verify_rainbow_rectangle.py",
+      "status": "passed",
+      "sha256": "5e29e9db35a7220db44f543aa704b32229f08b65f828dd596c0a397b9ed596c2",
+      "exit_code": 0,
+      "stdout": "n=5 k=3 S=[]: mu_on=1, mu_nc=1\nn=5 k=3 S=[2]: mu_on=3/5, mu_nc=3/5\nn=6 k=4 S=[1]: mu_on=2/3, mu_nc=2/3\nn=6 k=4 S=[1, 4]: mu_on=13/45, mu_nc=162/605\nn=7 k=5 S=[0, 3]: mu_on=19/49, mu_nc=2048/5733\nn=7 k=5 S=[0, 3, 6]: mu_on=1/7, mu_nc=1024/9555\nrainbow rectangle cases: 6; exact locality formulas: 12\npositive projections: 48; surjective negative coloring projections: 93\nall-residual-graph oracle restriction identities: 3264\nparameter choices in the published residual lower-bound range: 3\nPASS: finite rainbow-rectangle checks; asymptotic hardness uses the cited theorem.\n",
+      "stderr": "",
+      "seconds": 0.12
+    },
+    {
+      "file": "tools/verify_guard_cover.py",
+      "status": "passed",
+      "sha256": "5d2ba73c72db5791f6c87b44abc46d4361f858a9ad9fa97265ab3d2b64b8de4a",
+      "exit_code": 0,
+      "stdout": "greedy cover n=6 k=4 s=2: guards=3, counting lower=5/2, upper=10\ngreedy cover n=6 k=4 s=3: guards=7, counting lower=5, upper=19\ngreedy cover n=6 k=4 s=4: guards=15, counting lower=15, upper=15\ngreedy cover n=7 k=4 s=3: guards=14, counting lower=35/4, upper=35\ncandidate guard subsets=1024; covering families=809; uniform active-size families=657\nexact mixed-size inequalities=962; greedy cover cases=4; source-range checks=3\nPASS: finite guard-cover tradeoffs; no unrestricted circuit-size claim\n",
+      "stderr": "",
+      "seconds": 0.074
+    },
+    {
+      "file": "tools/verify_rectangle_vertex_cover.py",
+      "status": "passed",
+      "sha256": "1ee9f3dd1c9272e462e249f20924bc5b6ab5230083962f1bb8df280cf1c0c7df",
+      "exit_code": 0,
+      "stdout": "rectangle-multiset families=220; weighted family cases=3520\nall 3x3 graphs=512; weighted graph cases=1024\ndegenerate cases=5; sharp cases=16; invalid inputs=6\nExact mincut = exhaustive weighted cover = exhaustive rectangle-side optimum\nFlow-packing proof inequalities checked in every valid case\nPASS: weighted rectangle-cover bound; finite explicit-domain algorithm only\n",
+      "stderr": "",
+      "seconds": 1.34
+    },
+    {
+      "file": "tools/verify_oracle_fixing.py",
+      "status": "passed",
+      "sha256": "9576bc59d33ecb5999c1c56edd0f0078a420320dd9167e06963aa587848181b7",
+      "exit_code": 0,
+      "stdout": "guard oracle_count=3: locality=4/7, cover=6/7, chosen error=6/7, best actual error=6/7\nguard oracle_count=3: locality=19/25, cover=24/25, chosen error=24/25, best actual error=24/25\nguard oracle_count=10: locality=3/10, cover=5/6, chosen error=5/6, best actual error=5/6\nguard oracle_count=5: locality=0, cover=0, chosen error=0, best actual error=0\nguard oracle_count=3: locality=19/25, cover=24/25, chosen error=24/25, best actual error=24/25\nguard oracle_count=4: locality=3/5, cover=24/25, chosen error=24/25, best actual error=24/25\nsharp fixed-skeleton cases=16; constant assignments=120\nactual guard DAGs=6; constant assignments=1096\nboundary/scope regressions=7\nPASS: oracle fixing and exact sandwich certificates; no unrestricted compression theorem\n",
+      "stderr": "",
+      "seconds": 0.767
+    },
+    {
+      "file": "tools/verify_oracle_closure.py",
+      "status": "passed",
+      "sha256": "f56a1415cff66eaaf8b4dbcb8e6903116ba15770ffb04f35d40032049de73bb9",
+      "exit_code": 0,
+      "stdout": "cube closure-gap cases=7; extremal point identities=254; non-antichain literal-mode rejections=6\nCLIQUE closure domain n=4 k=3: positives=4, nonconstant negatives=7, retained mass=1, omitted mass=0\nCLIQUE closure domain n=5 k=4: positives=5, nonconstant negatives=40, retained mass=5/8, omitted mass=3/8\nCLIQUE closure domain n=6 k=5: positives=6, nonconstant negatives=186, retained mass=130/341, omitted mass=211/341\nsingle-rectangle closure checks=20576; strict locality increases=10634; overlapping-union family checks=153\nsource fixing n=4 k=3 oracles=3: mu=4/7, retained mu=4/7, closure mu=4/7, source full error=6/7, chosen full error=6/7\nsource fixing n=5 k=4 oracles=3: mu=27/40, retained mu=19/40, closure mu=17/20, source full error=9/10, chosen full error=9/10\nsource fixing n=6 k=5 oracles=4: mu=128/341, retained mu=74/341, closure mu=273/341, source full error=224/341, chosen full error=224/341\nsource fixing n=6 k=5 oracles=5: mu=32/341, retained mu=32/341, closure mu=168/341, source full error=80/341, chosen full error=80/341\nsource fixing n=5 k=4 oracles=5: mu=0, retained mu=0, closure mu=0, source full error=0, chosen full error=0\nsource fixing n=6 k=4 oracles=1: mu=27/605, retained mu=13/363, closure mu=32/605, source full error=1/15, chosen full error=1/15\nactual guard/source-fixing integrations=6; two certified assignments checked per case\nPASS: closure locality and source-subprobability fixing; no unrestricted lower-bound claim\n",
+      "stderr": "",
+      "seconds": 0.634
+    },
+    {
+      "file": "tools/verify_oracle_cleanup.py",
+      "status": "passed",
+      "sha256": "39c65d0ef1c999c744731df9ff9894669efe0fbc255679bb00b3e29203be028d",
+      "exit_code": 0,
+      "stdout": "exact-cleanup hard domains=21; actual guard DAGs=8; closure-cost cases=5\nmixed positive/negative repair: 3 internal gates + 1 input; full-cube checks=16\ninvalid construction regressions=3; all repaired DAGs exactly separate their hard sets\nPASS: explicit exact repair with certified cost; no minimum-circuit or unrestricted claim\n",
+      "stderr": "",
+      "seconds": 0.101
+    },
+    {
+      "file": "tools/verify_clique_repair_rigidity.py",
+      "status": "passed",
+      "sha256": "b275471f21048004d9a853d7ea4d7a8e0c3047ca90ac484b4f3bcd6488ccbf2c",
+      "exit_code": 0,
+      "stdout": "source n=4 k=3: positives=4, negatives=7, term supports=32, clause supports=44\nsource n=5 k=3: positives=10, negatives=15, term supports=80, clause supports=480\nsource n=5 k=4: positives=5, negatives=25, term supports=320, clause supports=140\nsource n=6 k=3: positives=20, negatives=31, term supports=160, clause supports=8704\nsource n=6 k=4: positives=15, negatives=90, term supports=960, clause supports=2040\nsource n=6 k=5: positives=6, negatives=65, term supports=6144, clause supports=340\nsource domains=6; positive-support checks=7696; negative-support checks=11748\npositive omission witnesses=282; negative omission witnesses=898\nsafe repair families=144; total direct internal gates checked=1248\nnon-onto rigidity counterexamples=1; rejected invalid witness requests=3\nPASS: source CLIQUE literal-certificate rigidity; no shared-DAG lower-bound claim\n",
+      "stderr": "",
+      "seconds": 0.07
+    },
+    {
+      "file": "tools/verify_shared_threshold_repair.py",
+      "status": "passed",
+      "sha256": "51d98fabed5066a056f1fcbfdea81d3f40cd1e3546c7f208f5d0402d512e32dc",
+      "exit_code": 0,
+      "stdout": "threshold N=4 k=2 s=1: locality=1/8, literal cut=3, shared nodes=27, direct nodes=20\nthreshold N=5 k=3 s=1: locality=6/25, literal cut=12, shared nodes=44, direct nodes=31\nthreshold N=5 k=3 s=2: locality=3/100, literal cut=3, shared nodes=57, direct nodes=31\nthreshold N=6 k=3 s=2: locality=1/75, literal cut=4, shared nodes=72, direct nodes=38\nthreshold N=6 k=4 s=2: locality=2/25, literal cut=12, shared nodes=86, direct nodes=44\nthreshold N=6 k=4 s=3: locality=1/100, literal cut=3, shared nodes=109, direct nodes=44\nthreshold N=7 k=4 s=2: locality=2/49, literal cut=20, shared nodes=107, direct nodes=53\nthreshold N=8 k=4 s=2: locality=9/392, literal cut=30, shared nodes=128, direct nodes=62\nconstructed large threshold N=16: literal cut=1980, shared nodes=852, selected inputs=8\nconstructed large threshold N=32: literal cut=5883768, shared nodes=6404, selected inputs=8\nconstructed large threshold N=64: literal cut=36077582618352, shared nodes=50052, selected inputs=8\nexhaustive small threshold cases=8; cube inputs=656; omitted-literal witnesses=1344\nlarge constructed DAG families=3; selected large inputs=24\nPASS: exponential literal-cut cost with polynomial shared repair; threshold domains, not CLIQUE hardness\n",
+      "stderr": "",
+      "seconds": 0.37
+    },
+    {
+      "file": "tools/verify_negative_cleanup_hardness.py",
+      "status": "passed",
+      "sha256": "fd4b23e837906cb2f2cfc6122d078c33f920be655c49bf7f9e6da0700ced5ff2",
+      "exit_code": 0,
+      "stdout": "n=4 k=3 S=[1] N=4: mu_on=1, mu_nc=1\nn=5 k=3 S=[0, 3] N=4: mu_on=7/15, mu_nc=7/15\nn=6 k=4 S=[1, 4] N=5: mu_on=5/18, mu_nc=40/121\nn=6 k=3 S=[0, 2, 5] N=4: mu_on=7/31, mu_nc=7/31\nn=7 k=4 S=[1, 3, 6] N=5: mu_on=25/301, mu_nc=10/91\nn=7 k=5 S=[0, 2, 4] N=5: mu_on=1/35, mu_nc=17/273\nnegative-filter cases=6; exact locality formulas=12; weighted graph-bijection checks=12\npositive projections=23; onto-coloring projections=582; all-graph clique-number identities=3264\nsource-range arithmetic cases=3; invalid-input rejections=5\nPASS: rare negative-filter projection; asymptotic hardness uses the cited theorem\n",
+      "stderr": "",
+      "seconds": 0.118
+    },
+    {
+      "file": "tools/verify_fixing_optimization_complexity.py",
+      "status": "passed",
+      "sha256": "735d7b1cab18e0de4d1e656dfa088c279e395d1c9d8660e144555293f0acb618",
+      "exit_code": 0,
+      "stdout": "uniform graphs=71; all constant assignments=1068; decision thresholds=346\nweighted instances=12; all constant assignments=216; decision thresholds=58\ncertificate-versus-actual gap: 2/9 > 1/9; invalid inputs=8\nEvery instance passes robust antichain/A1/locality checks and has an easy different exact separator\nPASS: finite Vertex Cover reduction checks; no P-vs-NP or CLIQUE-domain hardness claim\n",
+      "stderr": "",
+      "seconds": 0.193
+    },
+    {
+      "file": "tools/verify_distributional_monotone_bound.py",
+      "status": "passed",
+      "sha256": "20ea51e0e800fa0dd4bd459710c4cfaf5038934af8b82a5558b2cba89a3ccdd9",
+      "exit_code": 0,
+      "stdout": "n=4 k=3 ell=2 p=2: DAGs=10, discarded sets=24, sunflower replacements=5\nn=4 k=3 ell=2 p=3: DAGs=10, discarded sets=24, sunflower replacements=0\nn=5 k=3 ell=2 p=2: DAGs=10, discarded sets=28, sunflower replacements=7\nn=5 k=4 ell=2 p=2: DAGs=10, discarded sets=52, sunflower replacements=1\nn=5 k=4 ell=3 p=2: DAGs=10, discarded sets=18, sunflower replacements=3\nn=6 k=4 ell=2 p=2: DAGs=10, discarded sets=54, sunflower replacements=5\nn=6 k=4 ell=2 p=3: DAGs=10, discarded sets=60, sunflower replacements=1\nn=6 k=5 ell=2 p=3: DAGs=10, discarded sets=65, sunflower replacements=1\nn=6 k=5 ell=3 p=2: DAGs=10, discarded sets=43, sunflower replacements=1\nfinite parameter cases=9; ordinary DAG instances=90; hard-graph evaluations=8020\ndiscarded-set events=368; sunflower replacements=24\nindependent sunflower gains=285; sharp gains=225; large arithmetic cases=12; invalid requests=6\noriginal-domain error identities=30; rectangle-union conditioning identities=3\nPASS: directional sunflower approximation and exact source-measure error bounds\nScope: finite constructions; the asymptotic distributional bound uses the written proof.\n",
+      "stderr": "",
+      "seconds": 0.204
+    },
+    {
+      "file": "tools/verify_tagged_small_base.py",
+      "status": "passed",
+      "sha256": "f604960fad809c0d3afaf4919c95d03f3d93fa781538d0417b7ab19038d04b7a",
+      "exit_code": 0,
+      "stdout": "tagged CLIQUE n=4 k=3 t=1: base nodes=1, CLO nodes=5, error=1/2, locality=1/4\ntagged CLIQUE n=4 k=3 t=3: base nodes=1, CLO nodes=5, error=1/8, locality=1/64\ntagged CLIQUE n=5 k=3 t=2: base nodes=1, CLO nodes=5, error=1/4, locality=1/16\ntagged CLIQUE n=5 k=4 t=1: base nodes=1, CLO nodes=5, error=1/2, locality=1/4\ntagged CLIQUE n=6 k=4 t=1: base nodes=1, CLO nodes=5, error=1/2, locality=1/4\ntagged CLIQUE n=6 k=5 t=2: base nodes=1, CLO nodes=5, error=1/4, locality=1/16\ngeneric tagged hard pairs=27; hard points checked=280; all-payload checks=108; all three-bit monotone-function restriction checks=320\nsource CLIQUE cases=6; hard points checked=764; payload projection checks=2352\nlarge five-node constructions and exponent checks=3; invalid inputs rejected=7\nPASS: generic small-base cleanup barrier on tagged domains; original CLIQUE distribution is a separate question\n",
+      "stderr": "",
+      "seconds": 0.221
+    },
+    {
+      "file": "tools/verify_one_sided_symmetry.py",
+      "status": "passed",
+      "sha256": "ba7d32c6276e96be61bb009b4c1fad141ec8b19d2988f63a57ab4682d0f1a88d",
+      "exit_code": 0,
+      "stdout": "small monotone/shared-DAG cases=18; all-cube evaluations=152; zero-acceptance cases rejected=11\nexhaustive random-permutation tuples=258; exact rational stopping cases=210\nsound CLIQUE bases=27; full-cube evaluations=9152; additional hard-input evaluations=420\nrobust zero-fixing examples=22; amplified=19; zero-acceptance boundaries=3; closure counterexamples=1\ninvalid cleanup requests rejected=8\nPASS: one-sided symmetry cleanup and positive-promise coverage; no generic two-sided or unrestricted compiler claim\n",
+      "stderr": "",
+      "seconds": 0.9
+    },
+    {
+      "file": "tools/verify_orbitwise_symmetry.py",
+      "status": "passed",
+      "sha256": "03e81d5323ac5c500991998aef32886a6837db57a061aa84c1e28e190eb9641b",
+      "exit_code": 0,
+      "stdout": "orbits n=4 k=3: onto shapes=2, nonconstant shapes=2, unbalanced mass=4/7\norbits n=5 k=3: onto shapes=2, nonconstant shapes=2, unbalanced mass=1/3\norbits n=5 k=4: onto shapes=2, nonconstant shapes=4, unbalanced mass=2/5\norbits n=6 k=4: onto shapes=3, nonconstant shapes=6, unbalanced mass=1/6\norbits n=7 k=5: onto shapes=3, nonconstant shapes=10, unbalanced mass=1/10\namplified n=4 k=3: p=1/2, max orbit acceptance=1/4, gap=1/4, copies=24, threshold=9, nodes=488\namplified n=4 k=3: p=3/4, max orbit acceptance=1/2, gap=1/4, copies=24, threshold=15, nodes=644\namplified n=5 k=4: p=2/5, max orbit acceptance=1/10, gap=3/10, copies=120, threshold=30, nodes=7632\namplified n=5 k=3: p=3/10, max orbit acceptance=1/5, gap=1/10, copies=120, threshold=30, nodes=6912\nrare whole orbit: p=1, beta=36/3025, maximum orbit acceptance=1, base nodes=1331 (no small-base claim)\norbit cases=5; exact orbit/mass formulas=36; uniform orbit images=23832\nactual amplified DAGs=4; output comparisons=183; exact binomial-tail pairs=8; total binomial trial parameters=1812\nrare-orbit hard-point checks=3151; selected orbit-image checks=108; growing-family arithmetic=3; invalid-input rejections=10\nrobust all-one fixing cases=5; AND-amplified=3; full-orbit boundaries=2; AND full-cube comparisons=192; negative-closure counterexamples=1\nPASS: orbitwise symmetry amplification; global error alone does not supply the required gap\n",
+      "stderr": "",
+      "seconds": 1.08
+    },
+    {
+      "file": "tools/counterexample_amplification_bound.py",
+      "status": "passed",
+      "sha256": "1b85c14bfc331986557ddaf203ae5523712630e262c08559f479cd14983f13ba",
+      "exit_code": 0,
+      "stdout": "theoretical average influence: 0.01000000\ntheoretical k-fold failure:    0.01000000\nclaimed 2*delta/k bound:       0.00020000\nsimulated average influence:   0.01003000\nsimulated k-fold failure:      0.01003000\n",
+      "stderr": "",
+      "seconds": 0.036
+    },
+    {
+      "file": "tools/counterexample_force_and_masked_gate.py",
+      "status": "passed",
+      "sha256": "7e137d5078d1b055fff69037bec12589300a738b40b1bf1a6dc533dcb54c9571",
+      "exit_code": 0,
+      "stdout": "FORCE counterexample: YES survives without extending the prefix\nMasked-gate counterexample: zero output influence, mixed internal NOT\n",
+      "stderr": "",
+      "seconds": 0.02
+    },
+    {
+      "file": "tools/counterexample_graph_blind_audits.py",
+      "status": "passed",
+      "sha256": "0201345de92feaa9086711ac446b158f2a35ff12dc8488d2a9ad19754d30505b",
+      "exit_code": 0,
+      "stdout": "checked 128 inputs\nall auxiliary-only audits pass\nthe supplied graph circuit still contains explicit negations\n",
+      "stderr": "",
+      "seconds": 0.029
+    },
+    {
+      "file": "tools/counterexample_localnot_restriction.py",
+      "status": "passed",
+      "sha256": "4dbe061ebc2dd98db2ce04f54bcc9e4249398a9c43690469161000382c1b4a9e",
+      "exit_code": 0,
+      "stdout": "f(x,y) = NOT(x) AND y\n(0, 0, 0)\n(0, 1, 1)\n(1, 0, 0)\n(1, 1, 0)\nAfter restricting y=1:\n[(0, 1), (1, 0)]\nMonotone in x: False\nCOUNTEREXAMPLE CONFIRMED\n",
+      "stderr": "",
+      "seconds": 0.01
+    },
+    {
+      "file": "tools/kw_defect_programming_barrier.py",
+      "status": "passed",
+      "sha256": "3762c6dc7fa2219aeecaa1eba19fbf55f79a3130cc32cc3b4f258de492fcc796",
+      "exit_code": 0,
+      "stdout": "programmed KW defect barrier: PASS n=6 k=4 defect_slice=0.06666667 nonanchorable_negative_mass=0.44628099\n",
+      "stderr": "",
+      "seconds": 0.014
+    }
+  ]
+}

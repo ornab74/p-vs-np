@@ -1,9 +1,57 @@
 # Current Research Status
 
 Updated: 2026-12-09. This continuation starts from draft PR #1 at
-`e053718cb2cfb10037c75819910aff891c0a5405`.
+`18ccca371c4c73e9c147c0c8031879ca0236c422`.
 
 ## Outcome
+
+A supplied robust CLO now has a fully accounted positive-profile normal form:
+its new positive oracle sides are disjoint, its new rectangle union is
+contained in the original union, and its size is at most `M(s+3)-1`, where
+`M` is the number of realized profiles after unused oracle inputs are removed.
+The source lower bound forces that profile count to be large for a small
+outer circuit. The conversion does not remove the profile-count cost.
+
+The directional source estimate gives a stronger distributional constraint.
+In the explicit regime, at least three quarters of positive probability must
+be spread among accepting-support cells of mass at most
+`n^(-ell/16-3/4)`. Every deterministic accepting-support selector has entropy
+at least `(3ell/64+9/16) log_2 n`. This applies to a minimum-cardinality
+selector too, and implies average minimum oracle-certificate load
+`Omega(sqrt(k))` for polynomial-size robust source CLOs with growing `k`.
+
+Optimizing a containment-preserving family of constant-fixed guards is also
+now formalized. Its decision problem is NP-complete on explicitly listed
+uniform one-hot domains, with an exact Set Cover optimum identity and an
+explicit fixed-locality padding argument. Those domains have a different
+ordinary separator of size `2m-1`, so this is a supplied-representation
+optimization theorem, not a source CLIQUE circuit lower bound.
+
+All four new results, their finite verifiers, the latest machine-readable
+evidence, and the previous 32-suite evidence checkpoint are included in this
+continuation. The central unrestricted representation implication remains
+open. There is no numerical research-ranking rubric, and a verifier pass rate
+does not measure completion of a P-vs-NP proof.
+
+## Latest completed statements
+
+| Topic | Current result | Scope or remaining condition |
+|---|---|---|
+| Positive-profile normal form | A robust CLO on separate antichains compiles to a robust `A_1` CLO with pointwise rectangle containment and size at most `M(s+3)-1`. | `M` counts realized profiles of used oracle inputs. Shared DAGs, empty profiles, zero-mass points, and the source-label convention are handled explicitly. |
+| Source profile complexity | At source locality at most `1/16`, `M(s+3)>=n^{Omega(sqrt(k))}`. For fixed polynomial `s` and growing `k`, `M>=n^{Omega(sqrt(k))}` and `R_used>=Omega(sqrt(k) log n)`. | Uses the published source `A_1` lower bound. A polynomial number of oracle bits can still realize superpolynomially many profiles. |
+| Profile mass and entropy | For each accepting-support selector, `nu=sum_T p_T beta_T<=mu`; heavy cells `p_T>A` have total mass at most `nu/c`. Any `m` labels cover at most `min(1,m A+nu/c)`, and `H>=max(0,1-nu/c) log_2(1/A)`. | `c=eta-B>0`; entropy requires `0<A<1`. The finite directional premise applies to each fixed ordinary guard. Empty supports are allowed. |
+| Explicit source mass | When `n>=2^256`, `5<=k<=n^(1/4)`, `ell=floor(sqrt(k))`, `s<=n^(ell/16)` and `mu<=1/16`, at least `3/4` of mass lies in cells of mass at most `n^(-ell/16-3/4)`. | Entropy is at least `(3ell/64+9/16) log_2 n`. At least `ceil((3/4-delta)n^(ell/16+3/4))` labels are needed to cover mass `1-delta`, for `0<=delta<3/4`. |
+| Average minimum certificate load | With `h_src=(3ell/64+9/16) log_2 n`, average minimum support size is at least `max(0,h_src/log_2(R_used+1)-1)`. | A positive entropy lower bound rules out zero used oracles. For fixed polynomial size and growing `k`, the average minimum load and average positive promise overlap are `Omega(sqrt(k))`. |
+| Constant-cover complexity | Choosing at most `h` containment-preserving constant guards covering all positives is NP-complete, with exact optimum preservation from Set Cover. | Explicit uniform one-hot domains; hardness persists at any fixed positive rational locality cap. The compiler outputs a robust `A_1` CLO of size at most `t(s+3)-1`; finding an arbitrary different separator is a different problem. |
+| Nonconstant profile transfer | Normalization extends back by monotonicity below onto refinements, with full-domain locality still no larger. Entropy uses the effective upper bound `mu_nc/r_ret`. | The three-quarter mass constant requires `mu_nc<=r_ret/16`. Conditioning cannot silently preserve the original numerical locality threshold. |
+
+Proofs and executable constructions are in
+[POSITIVE_PROFILE_NORMAL_FORM.md](POSITIVE_PROFILE_NORMAL_FORM.md),
+[POSITIVE_PROFILE_MASS_BOUND.md](POSITIVE_PROFILE_MASS_BOUND.md),
+[AVERAGE_ORACLE_CERTIFICATE_LOAD.md](AVERAGE_ORACLE_CERTIFICATE_LOAD.md), and
+[CONSTANT_FIXING_COVER_COMPLEXITY.md](CONSTANT_FIXING_COVER_COMPLEXITY.md).
+
+## Source distributional and symmetry checkpoint
 
 The distributional premise previously left conditional in the oracle-fixing
 route is now proved for the source CLIQUE measures in an explicit parameter
@@ -31,7 +79,7 @@ no numerical ranking rubric or research-completion scorecard in the repository.
 Finite verification pass rates and the status of mathematical implications are
 reported separately.
 
-## Latest completed statements
+### Completed statements at that checkpoint
 
 | Topic | Current result | Scope or remaining condition |
 |---|---|---|
@@ -186,20 +234,39 @@ circuit with few NOT gates. That function-level normalization remains open.
 
 ## Verification scope
 
-The completed local run passed all 32 finite verifier suites, and all tools
+The completed local run passed all 36 finite verifier suites, and all tools
 compiled. The runner and each executed script match their recorded SHA-256
 hashes. Reproduce the manifest with:
 
 ```bash
 python -m compileall -q tools
-python tools/run_verifiers.py --report verification-results.json
+python tools/run_verifiers.py --report verification/latest-results.json
 ```
 
 The runner records each outcome, executed-script SHA-256, output and elapsed
 time, and returns nonzero if any suite fails. GitHub Actions uses the same
 manifest. The checks are finite reference checks, not asymptotic proofs.
+The [latest JSON report](verification/latest-results.json) is committed, along
+with the hash-checked [previous checkpoint](verification/checkpoints/18ccca371c4c73e9c147c0c8031879ca0236c422.json).
+See [the evidence guide](verification/README.md) for their exact scope.
 
 ### New checks
+
+| Suite | Checked finite scope |
+|---|---|
+| Positive-profile normal form | 10,912 tiny candidates, 2,117 actual robust normalizations, and 10,446 independently enumerated admissible oracle families; 4,096 full-cube pruning evaluations; exact pair containment, weights, source merging, and three nonconstant-domain extensions. |
+| Profile mass and entropy | 2,401 actual source accepting-support selectors, including 2,145 strict locality refinements; 11 guards with exact finite directional parameters; conditioning, unused-oracle, empty-support and strict-threshold checks; 32 exact dyadic mass/entropy cases. |
+| Average certificate load | 2,304 varying-profile shared-DAG cases and 70,800 independently evaluated constant vectors; eight source/zero-oracle cases and 118 further evaluations; 78 exact-rational subset distributions, 27 conditional source-parameter checks, and 11 rejected invalid inputs. |
+| Constant-cover complexity | 441 covering incidence systems, all 3,354 constant vectors and 1,719 threshold checks; 12 padding cases with 114 further constants and 45 thresholds; actual optimal/profile-cover DAGs, exact Set Cover optima, source merging, containment, and 25 rejected invalid inputs. |
+
+All four notes received independent proof and implementation review. The
+average-load fixture initially requested singleton guards unsupported by the
+shared source constructor; it was corrected to use valid guard sizes before
+the completed run. Entropy logarithms in that verifier use an explicit
+floating-point tolerance, while probabilities and mean loads are rational.
+General inequalities and asymptotic statements rely on the written proofs.
+
+### Retained distributional and symmetry checks
 
 | Suite | Checked finite scope |
 |---|---|
@@ -208,7 +275,7 @@ manifest. The checks are finite reference checks, not asymptotic proofs.
 | One-sided symmetry | 18 small monotone/shared bases and 27 sound CLIQUE bases; 258 enumerated permutation tuples, 210 exact stopping bounds, and 22 robust zero-fixing examples. Full-cube and hard-domain checks are distinguished in the note. |
 | Orbitwise symmetry | Exact orbit masses under onto and nonconstant measures, balanced permutation images, actual threshold and AND amplification DAGs, rational tail estimates, a rare-orbit obstruction, and general-domain closure qualifications. |
 
-All four notes received independent proof and implementation review. A tagged
+All four notes in that checkpoint received independent proof and implementation review. A tagged
 verification-scope sentence was corrected to distinguish full-payload checks
 from the larger hard-input checks. General asymptotic statements rely on the
 written proofs and exact hypotheses.
@@ -294,6 +361,15 @@ measures. To use it for the main program one must still derive a robust
 representation from unrestricted circuits with size in the stated range and
 `R*mu<1/16`. The inequality alone does not exclude polynomial oracle count at
 constant locality. A different distribution needs its own transfer argument.
+
+The new normal form has the explicit cost `M(s+3)-1`; controlling that cost is
+still necessary. The mass theorem shows that many support labels must carry
+substantial aggregate probability, and their minimum accepting certificates
+have average load `Omega(sqrt(k))` for polynomial-size low-locality source
+families. These are constraints on a hypothetical compiler's output, not a
+construction or a contradiction for unrestricted circuits. The eligible-cover
+NP-completeness theorem concerns explicit general hard domains and cannot be
+substituted for a source size bound.
 
 Exact cleanup needs an explicit small repair or the proved symmetry conditions.
 The tagged counterexample refutes a generic theorem even for an already-small

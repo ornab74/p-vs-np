@@ -19,6 +19,24 @@ recorded in the [theorem ledger](THEOREM_LEDGER.md).
 
 | Result | Reference |
 |---|---|
+| A supplied robust CLO on separate antichains has a positive-profile normal form with `A_1`, pointwise rectangle containment, no larger locality, and size at most `M(s+3)-1`. On the source CLIQUE domain at locality at most `1/16`, `M(s+3)>=n^{Omega(sqrt(k))}`. | [Positive-profile normal form](POSITIVE_PROFILE_NORMAL_FORM.md) |
+| In the explicit source size regime, at least `3/4` of positive mass lies in accepting-support cells of probability at most `n^(-ell/16-3/4)`, where `ell=floor(sqrt(k))`. Every deterministic accepting-support selector has entropy at least `(3ell/64+9/16) log_2 n`. | [Profile mass and entropy](POSITIVE_PROFILE_MASS_BOUND.md) |
+| For polynomial-size robust source CLOs with growing `k` and locality at most `1/16`, the average minimum number of forced oracle ones needed for acceptance is `Omega(sqrt(k))`. Average positive promise overlap is at least that large. | [Average certificate load](AVERAGE_ORACLE_CERTIFICATE_LOAD.md) |
+| Choosing the smallest containment-preserving family of constant-fixed guards is NP-complete on explicit uniform one-hot domains. The Set Cover reduction preserves the optimum exactly, and hardness persists at any fixed positive rational locality cap. | [Constant-cover complexity](CONSTANT_FIXING_COVER_COMPLEXITY.md) |
+
+The normal form gives a conversion with an explicit profile-count cost. The
+entropy and average-load bounds constrain every accepting-support selector,
+including a minimum-cardinality choice, so the conclusion is stronger than
+merely counting profiles with negligible probability. The explicit mass regime
+is `n>=2^256`, `5<=k<=n^(1/4)`, `s<=n^(ell/16)`, and `mu<=1/16`.
+For fixed polynomial size and growing `k`, that size condition holds eventually.
+All these statements start with a supplied robust CLO. The unrestricted
+representation theorem remains open.
+
+## Source distributional and symmetry checkpoint
+
+| Result | Reference |
+|---|---|
 | The classical directional approximation method gives an explicit source CLIQUE distributional bound: total conditional error is at least `1/4` when `n>=2^256`, `5<=k<=n^(1/4)` and ordinary monotone size is at most `n^(floor(sqrt(k))/16)`. | [Source distributional bound](SOURCE_DISTRIBUTIONAL_MONOTONE_BOUND.md) |
 | In that regime, a robust source CLO must satisfy `R*mu>=1/16` and `s*mu>=1/16`, without a positive-overlap assumption. | [Fixing consequence](SOURCE_DISTRIBUTIONAL_MONOTONE_BOUND.md#5-consequence-for-constant-fixing-without-an-overlap-assumption) |
 | A generic tagged domain has a one-node base with exponentially small error and a five-node robust CLO, yet exact monotone separation retains the original hard pair's complexity. | [Small-base cleanup barrier](TAGGED_SMALL_BASE_CLEANUP_BARRIER.md) |
@@ -110,11 +128,14 @@ python tools/run_verifiers.py
 To also save machine-readable results, including each executed file's SHA-256:
 
 ```bash
-python tools/run_verifiers.py --report verification-results.json
+python tools/run_verifiers.py --report verification/latest-results.json
 ```
 
 The same runner is used by [GitHub Actions](.github/workflows/proof-audit.yml).
-It runs 32 finite verifier suites and exits unsuccessfully if any suite fails.
+It runs 36 finite verifier suites and exits unsuccessfully if any suite fails.
+The committed [latest evidence](verification/latest-results.json) includes
+each script's exact hash, output, result and runtime; the
+[evidence guide](verification/README.md) explains the preserved earlier checkpoint.
 The pinning verifier covers 98,304 exhaustive small instances plus nine targeted
 regressions, including pre-existing restrictions and affine hashes. Its decision
 oracle enumerates witnesses; it is a reference checker, not a polynomial-time
@@ -150,6 +171,15 @@ derived from unrestricted circuits with size below that threshold and
 `R*mu<1/16`. The product bound alone does not rule out polynomial oracle count
 at constant locality. A bounded-overlap route must still meet the published
 lower bound's separate hypotheses.
+
+The profile normal form offers another explicit comparison: an `A_1`
+representation of size at most `M(s+3)-1`. Its profile-count cost cannot be
+discarded. The mass theorem strengthens this to a distributional obstruction,
+and average minimum certificate load must grow as `Omega(sqrt(k))` for a
+polynomial-size low-locality source representation. A successful unrestricted
+compiler must account for these necessary conditions as well. Optimizing
+eligible constant guards is already NP-complete on general explicit domains;
+that computational statement is distinct from source circuit size lower bounds.
 
 Exact cleanup still needs structure: a controlled literal budget, a compact
 shared repair, or the proved symmetry conditions can suffice. The tagged
