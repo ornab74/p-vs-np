@@ -141,18 +141,50 @@ def main() -> None:
     assert orientation_defect_mass(monotone, 2) == 0.0
     assert orientation_defect_mass(nonmonotone, 2) > 0.0
 
-    # The cancelled representation computes x0 but can route some KW pairs
-    # through a negative literal depending on its syntax. This demonstrates
-    # representation dependence rather than a function invariant.
+    # This cancellation is invisible to first-child descent: Alice always
+    # chooses the leading x0. It is a useful zero-defect control.
     assert all(
         cancelled.evaluate(x) == x[0]
         for x in hypercube(2)
     )
-    defect = orientation_defect_mass(cancelled, 2)
-    assert 0.0 <= defect <= 1.0
+    assert orientation_defect_mass(cancelled, 2) == 0.0
 
-    print(f"KW orientation-defect verifier: PASS (cancelled defect={defect:.6f})")
+    baseline = Node.var(0)
+    programmed = Node.or_(
+        Node.and_(Node.not_var(1), Node.var(0)),
+        Node.and_(Node.var(1), Node.var(0)),
+    )
+    assert all(
+        programmed.evaluate(x) == baseline.evaluate(x) == x[0]
+        for x in hypercube(2)
+    )
+
+    # Both representations compute x0. The selector comes first in each AND,
+    # so ((1, 0), (0, 1)) reaches NOT x1 in the programmed representation.
+    # The other three hard pairs reach positive literals. This gives an exact
+    # nonzero regression for representation dependence, not just a range test.
+    pairs = hard_pairs(baseline, 2)
+    assert len(pairs) == 4
+    assert hard_pairs(programmed, 2) == pairs
+    reversed_pairs = [
+        (u, v)
+        for u, v in pairs
+        if kw_descent(programmed, u, v).is_reversed_witness(u, v)
+    ]
+    assert reversed_pairs == [((1, 0), (0, 1))]
+    baseline_defect = orientation_defect_mass(baseline, 2, pairs)
+    programmed_defect = orientation_defect_mass(programmed, 2, pairs)
+    assert baseline_defect == 0.0
+    assert programmed_defect == 0.25
+
+    print(
+        "KW orientation-defect verifier: PASS "
+        f"(hard pairs={len(pairs)}, reversed pairs={len(reversed_pairs)}, "
+        f"baseline defect={baseline_defect:.6f}, "
+        f"programmed defect={programmed_defect:.6f})"
+    )
 
 
 if __name__ == "__main__":
     main()
+

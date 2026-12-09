@@ -53,7 +53,13 @@ from the audited function and a small circuit for it,
 construct an equivalent polynomial-size circuit with few NOT gates.
 ```
 
-That constructive theorem is substantially stronger and remains open for the hard CLIQUE projection. It cannot follow from input-output tests alone.
+That constructive theorem remains open for the hard CLIQUE projection. The
+canceled-wrapper argument does not rule it out: existence of an equivalent
+small circuit with few NOT gates is a property of the function, and is
+therefore invariant under the wrapper. The argument rules out conclusions
+about the syntax of the supplied representation; it supplies no impossibility
+theorem for an equivalent-representation construction. Such a construction
+still needs an independent proof and polynomial size accounting.
 
 ## Relation to prior counterexamples
 

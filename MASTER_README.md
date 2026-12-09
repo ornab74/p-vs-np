@@ -1,4 +1,11 @@
 # MASTER README — Locality Audits / LightBeam / Chunked P vs NP Program
+
+> Historical index for the 2025 material. Use [CURRENT_STATUS.md](CURRENT_STATUS.md)
+> and [THEOREM_LEDGER.md](THEOREM_LEDGER.md) for current results and open obligations.
+> The original README manuscript is preserved in
+> [archive/README_2025-12-24.md](archive/README_2025-12-24.md). Claims below about a
+> single remaining gap are superseded by the current ledger.
+
 **Generated:** 2025-12-24  
 **Authoring assistant:** GPT-5.2 Thinking (interactive, chunk-by-chunk workflow)  
 

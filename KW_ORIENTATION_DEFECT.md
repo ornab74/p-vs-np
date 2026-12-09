@@ -146,6 +146,11 @@ This statement is **not proved here**.  Three issues must be resolved explicitly
 2. DAG sharing must remain polynomial rather than being unfolded into an exponential tree;
 3. the resulting CLO must satisfy the additional rectangle restriction used by the available arbitrary-depth CLIQUE lower bound.
 
+There is also a protocol-definition obligation: the reached-path defect above
+does not bound every bad leaf in a low-communication consistency set. The
+explicit discrepancy and a sufficient robust DAG certificate are developed in
+[HYBRID_CLO_PROTOCOL_CONTRACT.md](HYBRID_CLO_PROTOCOL_CONTRACT.md).
+
 ## 7. Why this invariant is better than raw NOT count
 
 Canceled negations can increase a circuit's syntactic NOT count without changing its function.  Orientation defect ignores a canceled negation unless it changes the actual descent on a positive--negative pair.

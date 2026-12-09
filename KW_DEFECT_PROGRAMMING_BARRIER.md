@@ -1,5 +1,11 @@
 # KW Defect Programming and the Large-Anchor Barrier
 
+> Continuation: [HYBRID_CLO_PROTOCOL_CONTRACT.md](HYBRID_CLO_PROTOCOL_CONTRACT.md)
+> proves that robust anchor oracles and cleanup on polynomially many listed
+> positives can all be eliminated into ordinary monotone circuitry. Polynomial
+> rectangle count with large positive sides is a different unresolved case.
+
+
 ## 1. Purpose
 
 The current CLO route asks whether a small representation-level Karchmer--Wigderson orientation defect forces reversed hard pairs to cluster inside a polynomial family of large monochromatic-anchor rectangles.

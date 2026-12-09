@@ -1,5 +1,11 @@
 # Capacity-Wide Proof Audit
 
+> Initial historical audit. Its T1--T10 identifiers and proposed next steps are
+> local to this document and are not the current theorem ledger. Use
+> [THEOREM_LEDGER.md](THEOREM_LEDGER.md) and [CURRENT_STATUS.md](CURRENT_STATUS.md)
+> for subsequent repairs, proved statements and remaining obligations.
+
+
 ## Status
 
 This repository contains an interesting **research program**, not a proof that `NP ⊄ P/poly` or `P ≠ NP`.

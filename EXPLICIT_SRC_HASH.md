@@ -126,10 +126,19 @@ The exact claim supported here is limited:
 - polynomial seed and evaluation: proved;
 - pairwise independence: proved;
 - pointwise SRC on unused vertex seed blocks: proved;
-- deterministic many-one NP-hardness of the nontrivial hashed language: **not** proved;
+- deterministic many-one NP-hardness at positive output width: proved in
+  [POSITIVE_HASH_HARDNESS.md](POSITIVE_HASH_HARDNESS.md), even on a width-one,
+  full-row-rank seed slice of this family;
+- hardness under a uniqueness promise or for typical randomly sampled seeds:
+  not established by that reduction;
 - guaranteed isolation on every instance: **not** proved.
 
 Any use of isolation must separately state its randomized reduction, promise, and inverse-polynomial success probability.
+
+The positive-width reduction chooses its seed and makes the hash redundant on
+the reduction image. It does not alter the sampling distribution in Theorem
+3.1 or claim that restricting sampled matrices to full rank preserves pairwise
+independence.
 
 ## 6. Interaction with pinning and focus
 

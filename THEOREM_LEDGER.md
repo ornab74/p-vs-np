@@ -6,10 +6,11 @@ This file records the actual dependency graph of the program. A claim may move t
 |---|---|---|---|
 | T0 | Formal layered language is in NP | proved | Fixed-width witness verification is polynomial-time. |
 | T1 | Formal layered language is NP-complete | proved | Standard 3SAT-to-layered-compatibility reduction. |
-| T2 | Pairwise-independent hashed layered language has deterministic many-one NP-hardness for nonzero hash length | open | Trivial-hash slice is NP-complete; isolation remains randomized/promise-sensitive. |
+| T2 | Explicit affine-hashed layered language has deterministic many-one NP-hardness for nonzero hash length | proved for the variable-parameter language | `POSITIVE_HASH_HARDNESS.md`: fixed width one, even with a full-row-rank sentinel hash. The reduction chooses its seed and makes hashing redundant on valid witnesses. |
+| T2a | Positive-width hardness implies hardness under a unique-witness or typical-random-seed promise | not established | Chosen-seed hardness does not supply isolation or average-case hardness. |
 | T3 | Original graph-only FORCE supports witness extraction | false | A surviving witness can avoid the proposed prefix. |
-| T3a | Formal layered language has exact same-length vertex and assignment pinning | proved | Fixed-width masks give exact extension equivalences. |
-| T3b | Worst-case decision correctness gives polynomial same-length witness extraction | proved for redesigned language | Polynomially many same-length oracle calls. |
+| T3a | Formal layered language has exact same-length vertex and assignment pinning | proved after mask-intersection correction | Pinning intersects existing masks with a singleton, including contradictory empty masks; it must never reopen forbidden choices. |
+| T3b | Worst-case decision correctness gives polynomial same-length witness extraction | proved for corrected redesigned language | At most `B+t*d` calls on promised YES inputs; one additional initial decision query handles arbitrary inputs. Finite verifier covers pre-restricted masks and fixed affine hashes. |
 | T4 | Free field variables close clique-prefix extraction | false as stated | They solve a residue only after the clique is fixed. |
 | T5 | Verified-witness polynomial FOCUS exists | proved | Singleton positional masks and isolated outside vertices. |
 | T5a | BRC is an exact semantic identity | proved on displayed-witness slices | Does not imply global influence or syntax. |
@@ -50,16 +51,22 @@ This file records the actual dependency graph of the program. A claim may move t
 | T7z | Such bounded-load anchor families automatically cover all exceptional pairs of a small circuit | false from total defect alone | A function-preserving `O(n^2)` wrapper programs a defect slice `{K_B0} x V` of mass `1/binom(n,k)` containing pairs with no monochromatic anchor of size at least three. |
 | T7aa | Small representation-level KW defect implies large-anchorability of every reversed pair | false | `KW_DEFECT_PROGRAMMING_BARRIER.md`; deterministic descent can be programmed by an equivalent wrapper. |
 | T7ab | The programmed nonanchorable slice has cheap arbitrary-rectangle cleanup | proved | `{K_B0} x V` has locality `1/binom(n,k)` and positive overlap one, showing large anchors need not be the only oracle shape. |
-| T7ac | A hybrid decomposition into anchorable bulk plus low-complexity cleanup suffices for the CLO route | open and central | Must bound cleanup rectangle count or positive-projection complexity and prove robust monotone simulation. |
+| T7ac | Unrestricted circuits admit a polynomial-size robust hybrid representation with useful cleanup | open and central | An error-set cover alone does not construct a robust circuit. Sparse positive-projection cleanup reduces to ordinary monotone compression by T7af; large-positive-side cleanup still requires a valid CLO construction. |
+| T7ad | Monochromatic-anchor oracles can be eliminated from any robust CLO | proved | Every anchor contains an edge whose input literal separates its oracle promise; substitute it using robustness. |
+| T7ae | Cleanup oracles supported on `r` listed positive cliques share an ordinary monotone implementation | proved | The DNF of those clique certificates uses `O(r*k^2)` gates and rejects every `(k-1)`-colorable negative graph. |
+| T7af | A robust anchor-plus-sparse-positive-cleanup CLO has ordinary monotone size at most `s+O(r*k^2)` | proved | `HYBRID_CLO_PROTOCOL_CONTRACT.md`; polynomial cardinality and polynomial rectangle count are different conditions. This transfers restricted lower bounds, not unrestricted ones. |
+| T7ag | Local positive/negative set inclusions at DAG nodes suffice for robust CLO correctness | proved | Topological induction in `HYBRID_CLO_PROTOCOL_CONTRACT.md` preserves shared nodes; producing the certificate from an unrestricted circuit remains open. |
+| T7ah | Reached-path KW defect equals natural feasible-leaf error | false | A redundant off-path negative literal has path defect zero and feasible-leaf error `2/7` in the conditioned `n=4,k=3` example. |
 | T8 | Constructed oracle model has sufficiently small CLO locality | open | Rectangle existence and locality are solved for anchor families; hybrid expressive coverage and robust simulation remain open. |
-| T8a | Known arbitrary-depth CLO CLIQUE lower bound applies directly | false / not established | Requires a valid robust CLO construction with bounded positive-side overlap. |
+| T8a | Known arbitrary-depth CLO CLIQUE lower bound applies to the proposed unrestricted conversion | not established | Distribution transfer is now proved in T8d; a valid robust CLO construction with the required size, locality and overlap bounds is still missing. |
 | T8b | Distributional error yields pointwise separation of CLO hard sets | open | Requires transfer and cleanup. |
 | T8c | Average-case cleanup is generically cheap | false | Repairing an arbitrary bad-pair set may require one correction rectangle per pair. |
+| T8d | Repository nonconstant-coloring locality transfers to the published surjective-coloring lower-bound measure | proved in the published parameter regime | `SOURCE_DISTRIBUTION_TRANSFER.md` controls conditioning and extends arbitrary admissible oracle interpretations; locality `1/50` transfers below the source's `1/16` threshold. |
 | T9 | Hard graph projection matches a lower-bound parameter regime | clarified | Fixing CLIQUE parameter bits preserves polynomial circuit size under `NP subseteq P/poly`. |
 | T9a | Formal layered language has superpolynomial lower bound for circuits with at most `(1/6) log log m` NOT gates | proved from Amano--Maruoka | Exact polynomial projection to their CLIQUE family. |
-| T9b | Audits imply an equivalent circuit with few NOT gates | impossible from black-box audits alone | Would require white-box canonicalization or a new representation theorem. |
+| T9b | Audits imply an equivalent small circuit with few NOT gates | open | Canceled-wrapper indistinguishability rules out bounds on the supplied circuit's syntax, not function-invariant equivalent-representation theorems. A normalization proof is still missing. |
 | T9c | Sparse or mixed orientation alone separates unrestricted `P/poly` | false / insufficient | The unrestricted assumption supplies circuits with no known orientation-support or certificate bound. |
-| T10 | Therefore `NP not subseteq P/poly` | not established | Must prove the hybrid anchor/cleanup decomposition plus robust CLO simulation, or another unrestricted representation lower bound. |
+| T10 | Therefore `NP not subseteq P/poly` | not established | Must construct a lower-bound-compatible representation from unrestricted circuits, or prove another unrestricted lower bound. Passing finite checks does not discharge this obligation. |
 
 ## Required proof format
 
@@ -67,8 +74,15 @@ For every theorem or lemma, include exact parameters and quantifiers; circuit an
 
 ## Immediate priority order
 
-1. Formalize a hybrid decomposition `Rev_C subseteq E_anchor union E_cleanup` with polynomial anchor and cleanup covers.
-2. Bound cleanup positive-projection complexity rather than only total defect mass.
-3. Prove robust CLO correctness for arbitrary separating interpretations of anchor and cleanup oracles.
-4. Determine whether the resulting `A_d` parameter retains a superpolynomial published lower bound.
-5. Keep all few-NOT, orientation, certificate-margin, anchor-family, and programmed-defect results as restricted, conditional, or barrier endpoints; do not describe them as an unrestricted separation.
+1. Construct a polynomial-size representation and its robust DAG certificate
+   from an unrestricted circuit; a cover of `Rev_C` is not sufficient.
+2. Distinguish explicitly listed cleanup positives from rectangles with large
+   positive sides. Anchor plus polynomial-cardinality cleanup already implies
+   ordinary monotone compression by T7af.
+3. For genuinely general cleanup oracles, prove the count, locality and
+   positive-side overlap bounds under a named hard-pair distribution.
+4. If using a protocol-to-CLO theorem, bound consistency-set communication and
+   every feasible bad leaf, not only the single reached terminal.
+5. Apply the published parameter regime through T8d and account for the factor
+   `d` in the lower-bound exponent. Preserve the distinction between finite
+   verification, restricted results and an unrestricted separation.

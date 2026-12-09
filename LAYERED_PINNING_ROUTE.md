@@ -1,6 +1,6 @@
 # Exact Layered Witness Pinning Route
 
-This note replaces the current graph-only `FORCE(I,T)` operation with an exact self-reduction. It repairs the decision-to-witness step, but it does **not** repair audit soundness or the LocalNOT-to-monotone step.
+This note records the initial ordered-mask repair of the graph-only `FORCE(I,T)` operation. The canonical disjoint-layer language, per-vertex assignment masks and complete same-length extractor are now specified in `FORMAL_LAYERED_LANGUAGE.md`. Both versions must intersect existing masks when pinning. The self-reduction does **not** repair audit soundness or the LocalNOT-to-monotone step.
 
 ## 1. Why the original FORCE operation is insufficient
 
@@ -87,10 +87,10 @@ P = (u_1,...,u_k),
 define `PIN(I,P)` by replacing
 
 ```text
-A_r <- {u_r} for r <= k
+A_r <- A_r intersect {u_r} for r <= k
 ```
 
-and leaving all later masks, formulas, the graph, and the hash seed unchanged.
+and leaving all later masks, formulas, the graph, and the hash seed unchanged. A forbidden choice gives an empty mask; pinning must never reopen it.
 
 Because masks have fixed-width encodings, `PIN(I,P)` has the same input length as `I`.
 
@@ -106,7 +106,7 @@ if and only if `I` has a valid witness whose first `k` positions equal `P`.
 
 #### Proof
 
-A witness for the pinned instance must choose `u_r` in every singleton mask `{u_r}`, so it extends `P`. Conversely, any witness of `I` extending `P` obeys the singleton masks and remains a witness after pinning. No probabilistic extendability statement is needed.
+A witness for the pinned instance must choose `u_r` in every intersection `A_r intersect {u_r}` and still obeys the original masks, so it is an original witness extending `P`. Conversely, any witness of `I` extending `P` obeys the intersections and remains a witness after pinning. An empty intersection makes both sides false. No probabilistic extendability statement is needed.
 
 ## 5. Decision-to-witness extraction
 
@@ -120,7 +120,7 @@ For positions `r=1,...,t`:
 
 The exact pinning lemma guarantees that every retained prefix has a full hash-zero completion. At the end, the selected tuple is a valid clique tuple satisfying the original hash condition.
 
-Assignments can then be extracted by ordinary literal pinning within the already selected blocks. Formula encodings must reserve padding so literal restrictions remain at the same circuit input length.
+Assignments can then be extracted by ordinary literal pinning within the already selected blocks. Formula encodings must reserve padding so literal restrictions remain at the same circuit input length. The canonical formal language instead uses two-bit assignment masks per vertex and coordinate, intersecting each existing mask with `{0}` or `{1}`. Overwriting a pre-existing `{1}` mask with `{0}` would introduce a forbidden assignment and invalidate extraction.
 
 The number of oracle calls is at most `B*t` plus the total number of formula variables, hence polynomial for polynomially encoded parameters.
 

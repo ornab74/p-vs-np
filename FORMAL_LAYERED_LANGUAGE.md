@@ -30,7 +30,7 @@ with `|V| <= B`. Empty padding slots are allowed so every instance of the same p
 Each vertex `v` has:
 
 - a padded Boolean formula encoding `phi_v` of width `c` over `d` local variables;
-- an assignment mask `R_v` encoded by two bits per coordinate, specifying whether `0`, `1`, or both values are allowed;
+- an assignment mask `R_v` encoded by two bits per coordinate, specifying whether neither value, only `0`, only `1`, or both values are allowed;
 - a candidate bit in the positional mask `A_r` when `v in V_r`.
 
 A canonical padded tautology `TOP` and contradiction `BOT` are fixed for every width.
@@ -93,7 +93,7 @@ Let
 F = C_1 AND ... AND C_t
 ```
 
-be a 3CNF. Create one layer `V_r` for clause `C_r`. A vertex in `V_r` represents one satisfying truth assignment to the variables occurring in `C_r`; there are at most seven such assignments.
+be a 3CNF. Create one layer `V_r` for clause `C_r`. A vertex in `V_r` represents one satisfying truth assignment to the variables occurring in `C_r`; there are at most eight such assignments (at most seven for a non-tautological clause over three distinct variables).
 
 Connect vertices in different layers exactly when their local assignments agree on every variable that occurs in both clauses.
 
@@ -110,6 +110,8 @@ The construction has `O(t)` vertices and `O(t^2)` potential edges and is polynom
 
 This statement does **not** establish NP-hardness for an arbitrarily fixed relation such as `t=log^2 n`; that requires a separate padding theorem.
 
+[NP-Completeness at Positive Hash Width](POSITIVE_HASH_HARDNESS.md) strengthens this reduction for the explicit affine family: the variable-parameter language is already NP-complete on the slice `d=m=1` with a full-row-rank hash matrix. Its added sentinel layer forces the bit read by the hash to zero. This is a chosen-seed many-one reduction, not a random-seed or unique-witness hardness statement.
+
 ## 5. Exact vertex pinning
 
 For a positional prefix
@@ -121,10 +123,10 @@ P = (u_1,...,u_k),  u_r in V_r,
 define `PINVERT(I,P)` by replacing
 
 ```text
-A_r <- {u_r}  for r <= k
+A_r <- A_r intersect {u_r}  for r <= k
 ```
 
-and leaving every other fixed-width field unchanged.
+and leaving every other fixed-width field unchanged. If `u_r` was already forbidden, the resulting mask is empty. A pin is a restriction: it must never re-enable a forbidden vertex.
 
 ### Lemma 5.1: exact vertex pinning
 
@@ -138,7 +140,7 @@ if and only if `I` has a valid witness whose first `k` selected vertices are exa
 
 ### Proof
 
-A witness of the pinned instance must select `u_r` from each singleton mask. All other checks are unchanged, so it is a witness of `I` extending `P`. Conversely, a witness of `I` extending `P` obeys all singleton masks and remains valid after pinning.
+A witness of the pinned instance must select `u_r` from `A_r intersect {u_r}`. In particular it obeys the original mask. All other checks are unchanged, so it is a witness of `I` extending `P`. Conversely, a witness of `I` extending `P` obeys every intersection and remains valid after pinning. If any intersection is empty, both sides of the equivalence are false.
 
 The transform changes bits inside a fixed-width mask and therefore preserves input length.
 
@@ -150,7 +152,7 @@ Suppose position `r` has already been vertex-pinned to `v_r`. For coordinate `j`
 PINBIT(I,r,j,b)
 ```
 
-by changing the two-bit mask for coordinate `j` of `R_{v_r}` to allow only `b`.
+by replacing the two-bit mask for coordinate `j` of `R_{v_r}` with its intersection with `{b}`. An empty allowed set is encoded by `00`; it is a valid contradictory restriction. Assignment masks belong to individual vertices, including unselected vertices, rather than to entire layers.
 
 ### Lemma 6.1: exact bit pinning
 
@@ -162,11 +164,15 @@ L_layer^hash(PINBIT(I,r,j,b)) = 1
 
 if and only if the current instance has a valid witness with `alpha_r[j]=b`.
 
-The proof is the same singleton-mask argument. The formula encoding itself is not rewritten, so the circuit input length remains unchanged.
+The proof is the same intersection argument: a surviving assignment obeys both the old mask and the new bit constraint, and every old witness with that bit survives. The formula encoding itself is not rewritten, so the circuit input length remains unchanged.
+
+### Why overwriting masks is incorrect
+
+Take a single selected vertex whose formula is `TOP`, whose only assignment bit is already restricted to `{1}`, and whose hash is trivial. The instance is YES, but it has no witness with bit `0`. Overwriting its mask by `{0}` would create a new YES instance and make the usual zero-first extractor return an invalid witness of the original instance. Intersecting `{1}` with `{0}` instead gives the correct NO answer. The same error occurs if a vertex pin overwrites a mask that forbids that vertex.
 
 ## 7. Complete same-length decision-to-witness extraction
 
-Assume a worst-case correct decision circuit `D_n` for the fixed-width language at length `n`.
+Assume a worst-case correct decision circuit `D_n` for the fixed-width language at length `n`, and start with a YES instance. For a total procedure that also handles NO instances, first query `D_n` on the input and return `NO` if it rejects; this costs one additional query.
 
 ### Vertex phase
 
@@ -182,7 +188,7 @@ The exact vertex-pinning lemma guarantees that every retained prefix extends to 
 
 After every vertex is pinned, process each assignment coordinate. Query the instance with the coordinate pinned to `0`; keep `0` on YES and otherwise pin `1`.
 
-The exact bit-pinning lemma guarantees continuation.
+The exact bit-pinning lemma guarantees continuation. More explicitly, the current YES witness set is the disjoint union of the witnesses with this coordinate `0` and those with it `1`. If the zero restriction is NO, the one restriction is YES. This remains true when an initial mask is already a singleton. Because every step intersects rather than replaces masks, all final choices satisfy the original restrictions.
 
 ### Complexity
 
@@ -201,7 +207,13 @@ worst-case decision correctness
 => polynomial same-length witness extraction.
 ```
 
-No Hash-Extendability assumption is required.
+No Hash-Extendability assumption is required. The graph, vertex labels, local formulas and seed are unchanged throughout. The argument works for every fixed polynomial-time hash predicate, including a hash on the complete vertex-and-assignment witness. It assumes correctness on all queried inputs; average-case correctness under an unrelated distribution does not provide this guarantee.
+
+The output is a witness produced by a polynomial-time wrapper around `D_n`. This does not mean that the original decision circuit already emits a witness or has a restricted internal representation.
+
+### Executable finite verification
+
+`tools/verify_layered_pinning.py` implements per-vertex masks, the sparse affine hash from `EXPLICIT_SRC_HASH.md`, the complete extractor, and a fixed-width encoding for its finite truth-table model. Its assertions compare pinning with direct witness filtering, verify output witnesses against the original instance, preserve the serialized query length and unchanged fields, and enforce the `1+B+t*d` query bound for the total procedure. The finite domains and case counts are printed by the program. They test the implementation and explicit regressions; the general theorem is established by the proofs above.
 
 ## 8. Polynomial positional focus
 
