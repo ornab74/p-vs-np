@@ -58,6 +58,7 @@ VERIFIERS = (
     "verify_kw_transcript_unfolding.py",
     "verify_kw_consistency_tradeoff.py",
     "verify_off_promise_reduction.py",
+    "verify_source_bob_depth.py",
 )
 
 

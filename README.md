@@ -15,7 +15,15 @@ recorded in the [theorem ledger](THEOREM_LEDGER.md).
 - [Canonical theorem ledger](THEOREM_LEDGER.md)
 - [Formal layered language and corrected same-length extraction](FORMAL_LAYERED_LANGUAGE.md)
 
-## Latest continuation: two no-go theorems and a full-domain proof obligation
+## Latest continuation: sharpened source A_d branching and exact zero-defect scan depth
+
+[SOURCE_BOB_BRANCHING_DEPTH_AUDIT.md](SOURCE_BOB_BRANCHING_DEPTH_AUDIT.md) cross-checks the primary Krajicek--Oliveira 2018 theorem and tightens the existing transcript consequence to the **published** exponent `n^{Omega(sqrt(k/d))}`. With `d=2^B` and reached-path defect at most `1/16`, this gives `D+1=Omega(sqrt(k/2^B) log n)`; consequently a logarithmic-depth low-defect source NNF descent requires `B>=log_2 k-O(1)` Bob/AND choices. This improves the earlier weaker `sqrt(k)/2^B` dependence and is a restricted descent theorem, not an unrestricted circuit bound.
+
+For any fixed order of all `N=binom(n,2)` graph edges, the universal zero-defect scan has **exact** worst-case `D=N+binom(k,2)` and `B=binom(k,2)` on the pure-clique versus onto-multipartite source hard sets. A clique containing the last ordered edge and a negative coloring colliding only that edge attain equality. This precisely exhibits the huge transcript cost concealed by the scan's linear DAG size, for every fixed ordering.
+
+The new verifier passed locally on **680,000 full hard pairs across 768 edge orderings**, 400 explicit large witnesses and 120 exponent comparisons, with the code compiled. The configured full manifest now contains **43** suites. The current unrestricted conversion remains open; mathematical tests are not a proof of `P != NP`.
+
+## Previous continuation: two no-go theorems and a full-domain proof obligation
 
 [Natural KW consistency barrier](NATURAL_KW_CONSISTENCY_BARRIER.md) proves that, on the source CLIQUE product measure and n>=2k, a single negated graph-edge leaf creates **more than 3/8** feasible-leaf error under the cheap natural 1/0 consistency set. In the explicit small-size source regime every NNF hard-set separator requires a negated leaf, so this cheap consistency cannot supply low-error protocols. Exact reached-path membership avoids that error but needs at least ceil(log_2 A) deterministic communication at a matching-prefix continuation, with A=sum_{j<=min(m,floor(k/2))} binom(m,j), which is Omega(k log n) in the growing source regime. Neither claim excludes a new third consistency predicate.
 
