@@ -51,13 +51,19 @@ This file records the actual dependency graph of the program. A claim may move t
 | T7z | Such bounded-load anchor families automatically cover all exceptional pairs of a small circuit | false from total defect alone | A function-preserving `O(n^2)` wrapper programs a defect slice `{K_B0} x V` of mass `1/binom(n,k)` containing pairs with no monochromatic anchor of size at least three. |
 | T7aa | Small representation-level KW defect implies large-anchorability of every reversed pair | false | `KW_DEFECT_PROGRAMMING_BARRIER.md`; deterministic descent can be programmed by an equivalent wrapper. |
 | T7ab | The programmed nonanchorable slice has cheap arbitrary-rectangle cleanup | proved | `{K_B0} x V` has locality `1/binom(n,k)` and positive overlap one, showing large anchors need not be the only oracle shape. |
-| T7ac | Unrestricted circuits admit a polynomial-size robust hybrid representation with useful cleanup | open and central | An error-set cover alone does not construct a robust circuit. Sparse positive-projection cleanup reduces to ordinary monotone compression by T7af; large-positive-side cleanup still requires a valid CLO construction. |
+| T7ac | Unrestricted circuits admit a polynomial-size robust hybrid representation with useful cleanup | open and central | An error-set cover alone does not construct a robust circuit. Sparse cleanup collapses by T7af; the explicit rainbow-guard construction has superpolynomial size in the hard regime. No required polynomial representation follows from unrestricted circuits. |
 | T7ad | Monochromatic-anchor oracles can be eliminated from any robust CLO | proved | Every anchor contains an edge whose input literal separates its oracle promise; substitute it using robustness. |
 | T7ae | Cleanup oracles supported on `r` listed positive cliques share an ordinary monotone implementation | proved | The DNF of those clique certificates uses `O(r*k^2)` gates and rejects every `(k-1)`-colorable negative graph. |
 | T7af | A robust anchor-plus-sparse-positive-cleanup CLO has ordinary monotone size at most `s+O(r*k^2)` | proved | `HYBRID_CLO_PROTOCOL_CONTRACT.md`; polynomial cardinality and polynomial rectangle count are different conditions. This transfers restricted lower bounds, not unrestricted ones. |
 | T7ag | Local positive/negative set inclusions at DAG nodes suffice for robust CLO correctness | proved | Topological induction in `HYBRID_CLO_PROTOCOL_CONTRACT.md` preserves shared nodes; producing the certificate from an unrestricted circuit remains open. |
 | T7ah | Reached-path KW defect equals natural feasible-leaf error | false | A redundant off-path negative literal has path defect zero and feasible-leaf error `2/7` in the conditioned `n=4,k=3` example. |
-| T8 | Constructed oracle model has sufficiently small CLO locality | open | Rectangle existence and locality are solved for anchor families; hybrid expressive coverage and robust simulation remain open. |
+| T7ai | Two extremal monotone oracle families exactly characterize robust CLO correctness | proved | `ROBUST_CLO_CHARACTERIZATION.md`: test lower oracles on positives and upper oracles on negatives. Failure supplies an admissible total-monotone countermodel; finite explicit hard sets may be exponentially large. Source antichain specialization is credited to Krajicek--Oliveira, Claims 1--2. |
+| T7aj | Closure-based local DAG certificates are necessary and sufficient for robust correctness | proved | Canonical gate labels come from the extremal evaluations. On source CLIQUE antichains the closures equal the original promise sides, making T7ag complete there. Closures do not replace locality rectangles. |
+| T7ak | Positive partitions and monotone guards give robust CLOs with `A_1` and exact weighted locality | proved | `GUARD_CLO_CONSTRUCTION.md`: use `D=OR_j(g_j AND y_j)` and negative promise `V_j={v:g_j(v)=1}`; locality is the positive-part-weighted negative acceptance probability. |
+| T7al | Tiny locality and one rectangle imply a cheap monotone oracle implementation | false | `RAINBOW_RECTANGLE_HARDNESS.md`: a rainbow rectangle with locality at most `(k/n)^s` inherits residual `CLIQUE_{n-s,k-s}` monotone hardness by a graph-join projection. Applies to total monotone implementations, not outer-CLO size. |
+| T7am | Explicit CLIQUE guard CLOs attain `n^{O_epsilon(sqrt(k))}` size, locality at most `epsilon`, and `A_1` | published result reproduced and verified | Krajicek--Oliveira, Section 4, Lemma 2. Exact coloring formulas, canonical partition counts, and executable constructions are in `GUARD_CLO_CONSTRUCTION.md`; no polynomial-size unrestricted compiler is supplied. |
+| T7an | Arbitrary mixed clique-guard covers retain an `n^{Omega(sqrt(k))}` active-term cost at locality at most `1/16` | proved for the stated architecture and source parameter regime | `CLIQUE_GUARD_COVER_TRADEOFF.md`: exact weighted locality plus collision and containment estimates. Counts active terms/distinct oracle inputs in this partition construction; not arbitrary equivalent circuits. |
+| T8 | An unrestricted-derived polynomial-size representation has sufficiently small CLO locality | open | Explicit robust guard families solve locality and overlap at superpolynomial size. The required unrestricted-to-polynomial-size representation remains missing. |
 | T8a | Known arbitrary-depth CLO CLIQUE lower bound applies to the proposed unrestricted conversion | not established | Distribution transfer is now proved in T8d; a valid robust CLO construction with the required size, locality and overlap bounds is still missing. |
 | T8b | Distributional error yields pointwise separation of CLO hard sets | open | Requires transfer and cleanup. |
 | T8c | Average-case cleanup is generically cheap | false | Repairing an arbitrary bad-pair set may require one correction rectangle per pair. |
@@ -76,11 +82,13 @@ For every theorem or lemma, include exact parameters and quantifiers; circuit an
 
 1. Construct a polynomial-size representation and its robust DAG certificate
    from an unrestricted circuit; a cover of `Rev_C` is not sufficient.
-2. Distinguish explicitly listed cleanup positives from rectangles with large
-   positive sides. Anchor plus polynomial-cardinality cleanup already implies
-   ordinary monotone compression by T7af.
-3. For genuinely general cleanup oracles, prove the count, locality and
-   positive-side overlap bounds under a named hard-pair distribution.
+2. Use T7ai--T7aj to check robustness of a proposed representation and expose a
+   concrete countermodel on failure. Explicit finite labels are not automatically
+   polynomial-size certificates or efficiently constructible objects.
+3. Account simultaneously for oracle count, locality and positive-side overlap.
+   Anchor plus sparse cleanup collapses by T7af; rainbow guards can carry hard
+   promises, but T7an prevents merely changing their cover from removing the
+   displayed architecture's square-root exponent.
 4. If using a protocol-to-CLO theorem, bound consistency-set communication and
    every feasible bad leaf, not only the single reached terminal.
 5. Apply the published parameter regime through T8d and account for the factor

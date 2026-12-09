@@ -217,6 +217,13 @@ error. It does not rule out a better normalization or consistency condition.
 
 ## 6. A sufficient rectangle certificate preserving DAG sharing
 
+The later [robustness characterization](ROBUST_CLO_CHARACTERIZATION.md) proves
+an exact criterion and makes this certificate necessary as well as sufficient
+on the source CLIQUE antichains. On general hard domains it uses the upward
+closure of each positive promise within `U` and the downward closure of each
+negative promise within `V` at oracle leaves. These are forced-value labels;
+the original rectangles still define locality and overlap.
+
 The following precise condition is enough to prove robust correctness without
 unfolding a DAG.
 

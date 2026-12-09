@@ -19,6 +19,21 @@ recorded in the [theorem ledger](THEOREM_LEDGER.md).
 
 | Result | Reference |
 |---|---|
+| Exact extremal oracle interpretations characterize robust correctness and produce countermodels when it fails. | [Robustness characterization](ROBUST_CLO_CHARACTERIZATION.md) |
+| Local DAG certificates become necessary and sufficient when oracle-leaf labels use the appropriate closures. | [Complete DAG certificate](ROBUST_CLO_CHARACTERIZATION.md) |
+| A partition-and-guard construction gives actual robust CLOs with `A_1` and exact locality; the CLIQUE specialization reproduces the published upper construction. | [Guard construction](GUARD_CLO_CONSTRUCTION.md) |
+| One rainbow rectangle can have superpolynomially small locality while every total monotone implementation of its oracle is superpolynomially large. | [Rainbow oracle hardness](RAINBOW_RECTANGLE_HARDNESS.md) |
+| Changing or mixing clique-guard covers cannot remove the `n^{Omega(sqrt(k))}` active-term cost in this architecture at locality at most `1/16`. | [Guard-cover tradeoff](CLIQUE_GUARD_COVER_TRADEOFF.md) |
+
+The guard upper construction and its asymptotic rate are credited to
+[Krajicek--Oliveira, Section 4, Lemma 2](https://arxiv.org/html/1704.06241v3).
+The new notes supply exact contracts, reference implementations, and the stated
+projection and covering arguments; they do not claim a new unrestricted bound.
+
+## Previous completed checkpoint
+
+| Result | Reference |
+|---|---|
 | Pinning intersects existing masks, so it cannot introduce a forbidden witness. | [Formal language](FORMAL_LAYERED_LANGUAGE.md), [pinning route](LAYERED_PINNING_ROUTE.md) |
 | The chosen-seed affine language is NP-complete at positive hash width, even on a width-one full-row-rank slice. | [Positive-width hash hardness](POSITIVE_HASH_HARDNESS.md) |
 | Anchor oracles and cleanup over `r` listed positive cliques can be eliminated from a robust CLO with `O(r*k^2)` overhead. | [Hybrid CLO contract](HYBRID_CLO_PROTOCOL_CONTRACT.md) |
@@ -42,7 +57,7 @@ python tools/run_verifiers.py --report verification-results.json
 ```
 
 The same runner is used by [GitHub Actions](.github/workflows/proof-audit.yml).
-It runs 16 finite verifier suites and exits unsuccessfully if any suite fails.
+It runs 20 finite verifier suites and exits unsuccessfully if any suite fails.
 The pinning verifier covers 98,304 exhaustive small instances plus nine targeted
 regressions, including pre-existing restrictions and affine hashes. Its decision
 oracle enumerates witnesses; it is a reference checker, not a polynomial-time
@@ -58,12 +73,19 @@ The central open task is to construct, from unrestricted small circuits, a small
 representation compatible with a proved lower bound. A low-error set cover
 alone does not construct a robust monotone circuit with local oracles.
 
-The latest hybrid theorem sharpens the choices: anchor oracles plus cleanup on
-polynomially many listed positives already collapse to ordinary monotone
-circuits. General cleanup rectangles with large positive sides may be more
-expressive, but their robust correctness, number, locality, and overlap still
-need a proof. A protocol route also has to control consistency sets and every
-feasible bad leaf, not only the terminal of one deterministic descent.
+The hybrid theorem shows that anchor oracles plus cleanup on polynomially many
+listed positives already collapse to ordinary monotone circuits. Rainbow
+rectangles have large positive sides and can carry hard monotone computations.
+The guard construction combines such promises into an actual robust CLO, but
+its low-locality size is superpolynomial in the growing hard-parameter regime.
+The covering bound explains why changing guard covers within that architecture
+does not remove the cost.
+
+The missing result is a polynomial-size representation derived from
+unrestricted small circuits. The complete robustness criterion can certify a
+candidate; it does not generate one efficiently. A protocol route also has to
+control consistency sets and every feasible bad leaf, not only the terminal of
+one deterministic descent.
 
 ## Historical material
 
