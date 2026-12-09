@@ -1,7 +1,5 @@
 # Accepting-support sparsification, exceptional-oracle tails, and source-exponent audit
 
-> **Two-sided extension:** [BIDIRECTIONAL_ORACLE_CERTIFICATES.md](BIDIRECTIONAL_ORACLE_CERTIFICATES.md) additionally selects sufficient rejecting-zero certificates Z(v) and sparsifies the negative promise sides simultaneously, yielding exact locality Pr[K(u) intersects Z(v)]. [GRAPH_INPUT_LOCALITY_FLOOR.md](GRAPH_INPUT_LOCALITY_FLOOR.md) proves a separate, explicit lower bound on that collision probability from graph coordinates not read by the outer circuit. Neither theorem constructs a robust CLO from an unrestricted circuit.
-
 ## Status and purpose (December 9, 2026)
 
 This note gives two **elementary, exact transformations of a supplied robust

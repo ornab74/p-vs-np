@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "scope": "Standalone finite proof-audit verifier; not the entire manifest and not a proof of an asymptotic separation.",
+  "file": "tools/verify_negative_profiles_and_edge_floor.py",
+  "git_blob": "57e44915a2e5572fdf26ad261891520a1a780c3c",
+  "sha256": "65d3274314fe569f09b9694c5275729765112469bcc7a994474bc133dd7fa680",
+  "compilation": "passed",
+  "exit_code": 0,
+  "coverage": {
+    "sampling_cases": 1004,
+    "stopped_sampling_transcripts": 702112,
+    "multi_step_transcripts": 696596,
+    "positive_locality_cases": 758,
+    "partial_collections": 94,
+    "proper_coloring_cases": 33860,
+    "exponential_bound_checks": 26312,
+    "graph_read_sets": 1576,
+    "finite_read_floor_checks": 1942,
+    "hypergeometric_upper_bound_checks": 94
+  },
+  "stdout": "Negative-profile sampling: 1004 actual robust DAG cases, 702112 exact stopped sampling transcripts, 696596 multi-step transcripts, 758 positive-locality cases; 94 partial collections\nColoring and degeneracy: 33860 exact graph/q cases, 26312 exponential-bound checks; collision means/variances for k=3..6\nGraph-read n=4, k=3: 64 read sets, 7 exact random-set averages\nGraph-read n=5, k=3: 1024 read sets, 11 exact random-set averages\nGraph-read n=6, k=3: 122 read sets, 16 exact random-set averages\nGraph-read n=6, k=4: 122 read sets, 16 exact random-set averages\nGraph-read n=7, k=4: 122 read sets, 22 exact random-set averages\nGraph-read n=7, k=5: 122 read sets, 22 exact random-set averages\nGraph-read totals: 1576 read sets, 1942 finite lower-bound checks, 94 hypergeometric upper-bound checks\nPASS: negative-profile sampling and sharp graph-input locality floor\n"
+}

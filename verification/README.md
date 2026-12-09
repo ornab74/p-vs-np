@@ -1,12 +1,13 @@
 # Finite proof-audit verification evidence
 
-The configured full source verifier runner now contains **46 suites**.
+The configured full source verifier runner now contains **47 suites**.
 The historical [latest-results.json](latest-results.json) records the old
 36-suite local execution, not the current manifest. An additional
 [32-suite checkpoint](checkpoints/18ccca371c4c73e9c147c0c8031879ca0236c422.json)
 preserves its own original script hashes and outcomes.
 
 The latest **standalone local** reports are:
+- [Negative-profile sampling and sharp graph-input floor](negative-profiles-and-edge-floor-local.json)
 - [Bidirectional accepting/rejecting oracle certificates](bidirectional-oracle-local.json)
 - [Unread graph-input locality floor and its sharpness construction](graph-input-locality-local.json)
 - [Earlier positive support sparsification](oracle-support-tail-local.json)

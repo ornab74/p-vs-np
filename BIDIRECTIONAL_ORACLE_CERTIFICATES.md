@@ -1,5 +1,7 @@
 # Bidirectional oracle certificates and exact collision locality
 
+> **Later consequence:** [NEGATIVE_PROFILE_SAMPLING_BOUND.md](NEGATIVE_PROFILE_SAMPLING_BOUND.md) uses both selectors to prove a negative-label concentration lower bound via an AND of sampled constant-fixed guards. For a polynomial-size source CLO with locality <=1/16, covering half the negative measure takes Omega(k log n) distinct support labels in the stated growing-k regime. No positive/negative overlap hypothesis is required.
+
 ## Status and motivation
 
 This note refines the supplied robust monotone-CLO model by shrinking **both**

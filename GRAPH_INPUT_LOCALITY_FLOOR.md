@@ -1,5 +1,7 @@
 # Unavoidable locality from unread graph coordinates on CLIQUE hard sets
 
+> **Later sharp asymptotic result:** [SHARP_GRAPH_INPUT_LOCALITY_FLOOR.md](SHARP_GRAPH_INPUT_LOCALITY_FLOOR.md) optimizes the exact read-set floor over all t-edge sets for growing k<=n^(1/4): it is exp(-t*k/[n(n-1)])+o(1) uniformly for bounded t*k/[n(n-1)]. At fixed target locality tau the optimal read count with unrestricted outer size is (ln(1/tau)+o(1))*n(n-1)/k. The finite bounds below remain valid, but the earlier first-moment coefficient is asymptotically weaker.
+
 ## Status and result
 
 This note establishes a **graph-input-support lower bound** for every robust
