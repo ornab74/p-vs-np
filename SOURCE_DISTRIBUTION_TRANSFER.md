@@ -180,3 +180,20 @@ python tools/verify_distribution_transfer.py
 The standard-library verifier checks exact rational coloring probabilities against Stirling-number formulas, the graph-labeling multiplicities, and event conditioning on several small domains. It also enumerates all candidate oracle valuations for an auxiliary `n=4,k=4` example, retains every monotone valuation, extends each by zero on omitted negative graphs, and checks both partial-domain and full-cube monotonicity. That example is explicitly outside the source theorem's asymptotic range; it tests the extension construction, not the lower bound. Separate exact-integer checks exercise the probability bounds at three parameter choices inside the stated range.
 
 These finite checks verify formulas and implementations on their displayed domains. The general transfer and lower-bound applicability follow from the proofs and the cited source theorem, not from enumeration.
+
+## 8. Follow-on constant-fixing approximation
+
+[ORACLE_CLOSURE_LOCALITY.md](ORACLE_CLOSURE_LOCALITY.md) uses the extension
+lemma above to transfer an ordinary monotone approximation back to the original
+nonconstant domain. Keeping retained negative weights unnormalized gives
+
+```text
+error_nc <= delta + min(r_{n,k}, sqrt(R*mu_retained))
+         <= min(1, delta + sqrt(R*mu_nc)),
+delta = 1-r_{n,k}.
+```
+
+Here error is the sum of positive and negative conditional error probabilities,
+and `mu_retained` is the original product mass of the rectangle union on onto
+negatives. This is a consequence for a supplied robust CLO. It does not replace
+the exact-separation lower bound above or its circuit-construction hypothesis.

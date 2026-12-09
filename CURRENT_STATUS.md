@@ -1,15 +1,20 @@
 # Current Research Status
 
 Updated: 2026-12-09. This continuation starts from draft PR #1 at
-`8bedcc75941b3b37109c9f68338854dcfb624a0c`.
+`74195d281926fb80fa64f52e7d30ba98901d6a45`.
 
 ## Outcome
 
-The repository now has an exact robustness checker for a supplied monotone
-circuit with local oracles, a complete finite DAG certificate, an executable
-guard construction, and precise bounds on what that construction can achieve.
-A rainbow-rectangle projection also shows why low locality alone does not make
-an oracle inexpensive to replace with an ordinary monotone circuit.
+The repository now has a quantitative way to remove the local oracles of a
+supplied robust circuit. An exact weighted minimum cut chooses constants and
+certifies a same-size ordinary monotone approximation. A second construction
+repairs every remaining hard-input error, with an explicit gate-cost budget.
+
+The approximation guarantee is `min(1,sqrt(R*mu))` on separately antichain hard
+sides, where error is the sum of positive and negative conditional errors.
+General domains use forced-closure locality. The exact simulation has size at
+most `s+N+tau_cost`; the repair cost can be exponential. These qualifications
+are part of the statements, not conditions supplied by the finite checks.
 
 The unrestricted separation `NP not subseteq P/poly` remains unproved. There is
 no numerical ranking rubric or research-completion scorecard in the repository.
@@ -17,6 +22,29 @@ Finite verification pass rates and the status of mathematical implications are
 reported separately.
 
 ## Latest completed statements
+
+| Topic | Current result | Scope or remaining condition |
+|---|---|---|
+| Rectangle geometry | For a union of `R` rectangles of product mass `mu`, the minimum weighted vertex-cover cost satisfies `tau^2<=R*mu`. | Arbitrary finite nonnegative measures; no normalization or overlap assumption. Computed by an exact rational maximum flow. |
+| Constant-oracle approximation | A robust CLO on separately antichain hard sides becomes an ordinary monotone circuit of no greater size with total conditional error at most `min(1,sqrt(R*mu))`. | The cut optimizes the rectangle-only certificate, which can be looser than the actual circuit error. Useful when `R*mu` is small. |
+| Sharp fixing examples | Every constant assignment of a supplied DAG can have error `epsilon` at locality `epsilon^2/R`. | Another ordinary one-input circuit is exact; this establishes fixed-DAG sharpness only. |
+| Closure qualification | A single original promise can have locality `4^{-(N-1)}` while forcing a whole coordinate function; either constant has error one. | General-domain bounds use forced-closure locality, which is one in this example. |
+| Original-domain transfer | For nonconstant-coloring inputs, fixing gives error at most `min(1,delta+sqrt(R*mu_nc))`, with a stronger retained-mass form. | Robust restriction uses the existing extension lemma. Retained negative weights keep mass `r=1-delta`; no division by `r` is needed in the square root. |
+| Exact cleanup | Positive terms and negative clauses repair the fixed circuit, giving size at most `s+N+tau_cost`. | Costs are positive Hamming weights and negative missing-bit counts. The optimum is for this repair certificate, not for arbitrary equivalent circuits. |
+| Lower-bound consequences | Distributional hardness implies `R*mu>=epsilon^2`; an exact lower bound instead requires `s+N+tau_cost>=L_min`. | The first is conditional on a separately proved distributional lower bound. Neither obtains an unrestricted representation theorem. |
+
+Proofs and reference implementations are in
+[RECTANGLE_VERTEX_COVER.md](RECTANGLE_VERTEX_COVER.md),
+[ORACLE_FIXING_SIMULATION.md](ORACLE_FIXING_SIMULATION.md),
+[ORACLE_CLOSURE_LOCALITY.md](ORACLE_CLOSURE_LOCALITY.md), and
+[ORACLE_FIXING_EXACT_CLEANUP.md](ORACLE_FIXING_EXACT_CLEANUP.md).
+
+The weighted cut is based on the classical maximum-flow/minimum-cut theorem.
+The rectangle-density, fixing, closure and repair arguments are written out
+with their exact hypotheses. No claim of novelty or of an unrestricted lower
+bound is made for these elementary consequences.
+
+## Previous robustness and guard-construction checkpoint
 
 | Topic | Current result | Scope or remaining condition |
 |---|---|---|
@@ -44,7 +72,7 @@ restricted-CLO lower bound in Theorem 2. These established results are credited
 explicitly. Reproducing the upper construction is not presented as a new
 unrestricted lower bound.
 
-The new work makes the general oracle contract explicit, turns robustness into
+That checkpoint makes the general oracle contract explicit, turns robustness into
 an exact finite checker with countermodels, proves the complete certificate
 formulation, and supplies the stated residual projection and covering bounds.
 It also distinguishes three oracle shapes that have different consequences:
@@ -86,7 +114,7 @@ circuit with few NOT gates. That function-level normalization remains open.
 
 ## Verification scope
 
-The completed local run passed all 20 verifier suites, and all tools compiled.
+The completed local run passed all 24 verifier suites, and all tools compiled.
 Run the same manifest with:
 
 ```bash
@@ -99,6 +127,15 @@ time, and returns nonzero if any suite fails. GitHub Actions uses the same
 manifest. The checks are finite reference checks, not asymptotic proofs.
 
 ### New checks
+
+| Suite | Checked finite scope |
+|---|---|
+| Weighted rectangle cover | 4,565 valid cases: 3,520 weighted rectangle families, 1,024 weighted cases covering every 3-by-3 graph, five degenerate cases and 16 sharp examples. Six invalid inputs are rejected. Checks flow, exhaustive vertex covers, whole-side orientations and the density inequality. |
+| Constant fixing | 16 sharp examples with all 120 constant assignments; six actual guard DAGs with all 1,096 assignments; seven boundary/scope checks. Measures remain exact and unnormalized when supplied that way. |
+| Closure and transfer | Seven cube gaps and 254 extremal identities; 20,576 single-rectangle checks, including 10,634 strict increases; 153 overlapping-union families; six actual robust-CLO integrations on the original domain. |
+| Exact cleanup | 21 small hard-domain pairs, eight actual guard DAGs, five closure-cost examples and three invalid cases. The mixed repair example is checked on all 16 cube inputs and adds exactly three gates plus one input source. |
+
+### Retained robustness and guard checks
 
 | Suite | Checked finite scope |
 |---|---|
@@ -152,5 +189,12 @@ The published lower bound is `n^{Omega(sqrt(k)/d)}` under its stated locality,
 a useful exponent after accounting for `d`. A protocol route must bound
 consistency-set communication and every feasible bad leaf.
 
-The canonical ledger keeps T7b, T7f, T7ac and T10 open or unestablished. The new
-finite checker and restricted theorems do not discharge those obligations.
+The new approximation route would additionally need small `R*mu` and a
+separately proved distributional monotone lower bound. The exact cleanup route
+would need a polynomial gate-cost cut. Neither budget follows from an
+unrestricted circuit merely because its error mass is small. An exact monotone
+separation lower bound must not be treated as a distributional one.
+
+The canonical ledger keeps T7b, T7f, T7ac and T10 open or unestablished. The
+simulation and cleanup theorems start with a robust CLO; they do not discharge
+the obligation to construct that representation from unrestricted circuits.

@@ -26,6 +26,13 @@ unrestricted circuits, a bound on the locality or overlap of an unknown
 representation, or a polynomial algorithm in `n` for enumerating the CLIQUE hard
 sets. The unrestricted representation steps remain open.
 
+Two later applications use this exact criterion:
+[ORACLE_FIXING_SIMULATION.md](ORACLE_FIXING_SIMULATION.md) constructs an
+ordinary monotone approximation by fixing oracle sources, and
+[ORACLE_FIXING_EXACT_CLEANUP.md](ORACLE_FIXING_EXACT_CLEANUP.md) repairs the
+result exactly with an explicit gate-cost budget. Both start with a supplied
+robust CLO; neither constructs one from an unrestricted circuit.
+
 ## 1. Model and admissibility
 
 Let `U,V subseteq {0,1}^N` be finite hard sets with

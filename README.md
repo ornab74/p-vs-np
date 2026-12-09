@@ -19,6 +19,20 @@ recorded in the [theorem ledger](THEOREM_LEDGER.md).
 
 | Result | Reference |
 |---|---|
+| A union of `R` rectangles of product mass `mu` has a weighted vertex cover of cost at most `sqrt(R*mu)`, with no overlap assumption. | [Exact rectangle cover](RECTANGLE_VERTEX_COVER.md) |
+| On separately antichain hard sides, fixing a robust CLO's oracles to constants gives an ordinary monotone circuit of no greater size and total conditional error at most `min(1,sqrt(R*mu))`. | [Oracle-fixing simulation](ORACLE_FIXING_SIMULATION.md) |
+| General domains require forced-closure locality; the nonconstant-coloring domain has an explicit correction using retained negative weights without normalization. | [Closure and distribution transfer](ORACLE_CLOSURE_LOCALITY.md) |
+| An explicit weighted cut selects positive terms and negative clauses that repair the fixed circuit exactly, with size at most `s+N+tau_cost`. | [Exact cleanup and its cost](ORACLE_FIXING_EXACT_CLEANUP.md) |
+
+The approximation bound is useful when `R*mu` is small. The exact correction
+requires a controlled repair cost; that cost can be exponential. These results
+transform a supplied robust CLO and do not supply the missing construction from
+an unrestricted circuit.
+
+## Robustness and guard-construction checkpoint
+
+| Result | Reference |
+|---|---|
 | Exact extremal oracle interpretations characterize robust correctness and produce countermodels when it fails. | [Robustness characterization](ROBUST_CLO_CHARACTERIZATION.md) |
 | Local DAG certificates become necessary and sufficient when oracle-leaf labels use the appropriate closures. | [Complete DAG certificate](ROBUST_CLO_CHARACTERIZATION.md) |
 | A partition-and-guard construction gives actual robust CLOs with `A_1` and exact locality; the CLIQUE specialization reproduces the published upper construction. | [Guard construction](GUARD_CLO_CONSTRUCTION.md) |
@@ -57,7 +71,7 @@ python tools/run_verifiers.py --report verification-results.json
 ```
 
 The same runner is used by [GitHub Actions](.github/workflows/proof-audit.yml).
-It runs 20 finite verifier suites and exits unsuccessfully if any suite fails.
+It runs 24 finite verifier suites and exits unsuccessfully if any suite fails.
 The pinning verifier covers 98,304 exhaustive small instances plus nine targeted
 regressions, including pre-existing restrictions and affine hashes. Its decision
 oracle enumerates witnesses; it is a reference checker, not a polynomial-time
@@ -86,6 +100,12 @@ unrestricted small circuits. The complete robustness criterion can certify a
 candidate; it does not generate one efficiently. A protocol route also has to
 control consistency sets and every feasible bad leaf, not only the terminal of
 one deterministic descent.
+
+The new fixing theorem makes two possible follow-up obligations precise:
+approximation needs both small `R*mu` and a separately justified distributional
+lower bound, while exact simulation needs a polynomial repair-cost cut. A
+published exact-separation lower bound does not automatically supply the
+distributional hypothesis.
 
 ## Historical material
 
