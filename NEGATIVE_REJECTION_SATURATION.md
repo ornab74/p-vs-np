@@ -1,5 +1,7 @@
 # Negative rejection saturation and negative-overlap lower bounds
 
+> **Further structural consequences and limitation:** [ORACLE_FRONTIER_ABSTRACTION.md](ORACLE_FRONTIER_ABSTRACTION.md) transfers the negative label bound to complete oracle-to-output frontiers and mixed gate counts. [JOINT_CERTIFICATE_CONSTRAINTS_BARRIER.md](JOINT_CERTIFICATE_CONSTRAINTS_BARRIER.md) shows that the positive/negative abstract cut and mass inequalities can hold simultaneously for polynomial oracle universes on the exact source domains. Its robust realization does not have a polynomial-size bound. Gate structure is still needed.
+
 ## Scope and provenance
 
 This note strengthens the negative-profile sampling bound without any

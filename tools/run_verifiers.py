@@ -64,6 +64,7 @@ VERIFIERS = (
     "verify_graph_input_locality.py",
     "verify_negative_profiles_and_edge_floor.py",
     "verify_negative_rejection_saturation.py",
+    "verify_oracle_frontier_and_profile_barrier.py",
 )
 
 

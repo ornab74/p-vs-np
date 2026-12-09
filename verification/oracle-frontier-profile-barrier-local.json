@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "scope": "Standalone local finite reference verifier; not a full manifest run or asymptotic proof.",
+  "file": "tools/verify_oracle_frontier_and_profile_barrier.py",
+  "python": "3.13.5",
+  "sha256": "7970960a84fc24b67fc8240847d1e3aba356d769cbce020b5421fe10dd7e499b",
+  "git_blob": "98a33215b758b71e43647333987a2a7d7091e37c",
+  "compilation": "passed",
+  "exit_code": 0,
+  "coverage": {
+    "frontier_cuts": 1200,
+    "complete_cuts": 829,
+    "pure_frontier_checks": 201,
+    "locality_expansions": 492,
+    "reduced_oracle_counts": 802,
+    "hard_input_certificates": 9600,
+    "uniform_support_cardinality_cut_checks": 5602,
+    "source_profile_extension_DAGs": 12,
+    "source_hard_inputs": 1648,
+    "oracle_vector_evaluations": 131840,
+    "constant_fixing_cuts": 960
+  },
+  "stdout": "Frontier abstraction: 1200 cuts, 829 complete cuts, 201 pure frontiers, 492 locality expansions, 802 reduced oracle counts\nCertificate branching: 9600 hard-input certificates; exact spill equality fixture passed\nUniform support laws: 5602 exact cardinality/cut checks\nSource profile extensions: 12 actual DAGs, 1648 hard inputs, 131840 oracle-vector evaluations, 960 constant-fixing cuts\nPASS: frontier abstraction, branching certificates and profile compatibility\n"
+}

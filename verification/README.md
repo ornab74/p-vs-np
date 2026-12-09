@@ -1,6 +1,6 @@
 # Finite proof-audit verification evidence
 
-The configured full source verifier runner now contains **48 suites**.
+The configured full source verifier runner now contains **49 suites**.
 The historical [latest-results.json](latest-results.json) records the old
 36-suite local execution, not the current manifest. An additional
 [32-suite checkpoint](checkpoints/18ccca371c4c73e9c147c0c8031879ca0236c422.json)
@@ -8,7 +8,10 @@ preserves its own original script hashes and outcomes.
 
 The previous full CI run on `4a02f7a` completed at **45/47** because two verifier files were missing. Both scripts and both associated standalone reports have been restored byte-for-byte from commit `0581aaf`. The latest full run is tracked separately in GitHub Actions.
 
+The 48-suite run on `93d1f1c` [completed successfully](https://github.com/ornab74/p-vs-np/actions/runs/48388805300), including the restored files. The expanded 49-suite run is tracked separately.
+
 The latest **standalone local** reports are:
+- [Oracle frontiers, mixed-gate certificates and joint profile compatibility](oracle-frontier-profile-barrier-local.json)
 - [Negative rejection saturation and negative-overlap bounds](negative-rejection-saturation-local.json)
 - [Negative-profile sampling and sharp graph-input floor](negative-profiles-and-edge-floor-local.json)
 - [Bidirectional accepting/rejecting oracle certificates](bidirectional-oracle-local.json)
