@@ -1,7 +1,7 @@
 # Finite verification evidence
 
 [`latest-results.json`](latest-results.json) records the completed local run
-of the current 36-suite manifest in `tools/run_verifiers.py`. It contains each
+of the preceding 36-suite manifest in `tools/run_verifiers.py`. It contains each
 executed script's path and SHA-256, exit status, captured output, elapsed time,
 the runner's SHA-256, Python version, completion time, and aggregate outcome.
 
@@ -12,6 +12,8 @@ records the earlier 32-suite run. Before preserving it, the runner and all
 are also checked against the named repository checkpoint during publication.
 This historical report describes that checkpoint, not the later enlarged
 manifest.
+
+The current manifest adds the KW reachability suite (37 suites total). Its standalone local run is recorded in [kw-reachability-local.json](kw-reachability-local.json). The preceding full local report remains unchanged; the new GitHub Actions run is separate evidence for the full updated manifest.
 
 To reproduce the current run from the repository root:
 

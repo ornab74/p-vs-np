@@ -3,7 +3,13 @@
 Updated: 2026-12-09. This continuation starts from draft PR #1 at
 `18ccca371c4c73e9c147c0c8031879ca0236c422`.
 
-## Outcome
+## Latest continuation: exact KW reachability compiler
+
+- [Proof and obstruction](KW_REACHABILITY_COMPILER.md): a supplied deterministic NNF descent has an exact robust CLO compiler of size at most `2sW^2`, with `W` the maximum number of distinct nonempty reachability row (or column) neighborhoods. Its rectangle union equals the actual reversed-pair set.
+- A linear-size, globally function-preserving tagged wrapper has exponentially small defect `2^(-t)` but requires at least `2^t/c` rectangles in any cover containing all reversed pairs with locality at most `c*2^(-t)`. It has exponential row and column widths. This is a representation-specific obstruction on a changed hard domain, not a source CLIQUE lower bound.
+- The new standalone verifier passes locally. The manifest now contains 37 suites; the prior full 36-suite local report is retained unchanged. See [verification evidence](verification/README.md). The unrestricted conversion is still open.
+
+## Previous checkpoint outcome
 
 A supplied robust CLO now has a fully accounted positive-profile normal form:
 its new positive oracle sides are disjoint, its new rectangle union is

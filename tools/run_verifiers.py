@@ -52,6 +52,7 @@ VERIFIERS = (
     "counterexample_graph_blind_audits.py",
     "counterexample_localnot_restriction.py",
     "kw_defect_programming_barrier.py",
+    "verify_kw_reachability.py",
 )
 
 

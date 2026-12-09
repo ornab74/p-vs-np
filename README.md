@@ -15,7 +15,13 @@ recorded in the [theorem ledger](THEOREM_LEDGER.md).
 - [Canonical theorem ledger](THEOREM_LEDGER.md)
 - [Formal layered language and corrected same-length extraction](FORMAL_LAYERED_LANGUAGE.md)
 
-## Latest completed work
+## Latest continuation: exact KW reachability compiler
+
+- [Proof and obstruction](KW_REACHABILITY_COMPILER.md): a supplied deterministic NNF descent has an exact robust CLO compiler of size at most `2sW^2`, with `W` the maximum number of distinct nonempty reachability row (or column) neighborhoods. Its rectangle union equals the actual reversed-pair set.
+- A linear-size, globally function-preserving tagged wrapper has exponentially small defect `2^(-t)` but requires at least `2^t/c` rectangles in any cover containing all reversed pairs with locality at most `c*2^(-t)`. It has exponential row and column widths. This is a representation-specific obstruction on a changed hard domain, not a source CLIQUE lower bound.
+- The new standalone verifier passes locally. The manifest now contains 37 suites; the prior full 36-suite local report is retained unchanged. See [verification evidence](verification/README.md). The unrestricted conversion is still open.
+
+## Previous completed work
 
 | Result | Reference |
 |---|---|
@@ -132,7 +138,7 @@ python tools/run_verifiers.py --report verification/latest-results.json
 ```
 
 The same runner is used by [GitHub Actions](.github/workflows/proof-audit.yml).
-It runs 36 finite verifier suites and exits unsuccessfully if any suite fails.
+It runs 37 finite verifier suites and exits unsuccessfully if any suite fails.
 The committed [latest evidence](verification/latest-results.json) includes
 each script's exact hash, output, result and runtime; the
 [evidence guide](verification/README.md) explains the preserved earlier checkpoint.
