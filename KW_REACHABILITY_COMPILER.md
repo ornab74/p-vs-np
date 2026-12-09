@@ -1,5 +1,7 @@
 # Exact reached-pair KW compiler and diagonal-cover obstruction
 
+> **Later depth-sensitive counterpart:** [KW_TRANSCRIPT_UNFOLDING.md](KW_TRANSCRIPT_UNFOLDING.md) unfolds the deterministic KW transcript tree (rather than shared reach neighborhoods), giving an exact-locality robust CLO of size <=2^(D+1)-1 and A_{2^B}. This supplies a source depth--defect tradeoff, but the size may be exponential in D; the zero-defect scan barrier still refutes generic polynomial compression.
+
 > **Superseding result:** [ZERO_KW_DEFECT_SCAN_BARRIER.md](ZERO_KW_DEFECT_SCAN_BARRIER.md) gives a universal linear-overhead, function-preserving zero-reached-defect wrapper, and refutes the generic hard-set-only conversion to a small robust CLO of comparable locality even when the outer circuit may be redesigned. The full CLIQUE function-specific conversion remains unproved. A useful invariant must also constrain reachability or consistency complexity.
 
 ## Status and scope

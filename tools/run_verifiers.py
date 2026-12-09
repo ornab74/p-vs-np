@@ -55,6 +55,7 @@ VERIFIERS = (
     "verify_kw_reachability.py",
     "verify_zero_defect_scan.py",
     "verify_matching_prefix_reach.py",
+    "verify_kw_transcript_unfolding.py",
 )
 
 

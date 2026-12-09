@@ -3,7 +3,15 @@
 Updated: 2026-12-09. This continuation starts from draft PR #1 at
 `18ccca371c4c73e9c147c0c8031879ca0236c422`.
 
-## Latest continuation: exact matching-prefix complexity and rectangle gluing
+## Latest continuation: exact KW transcript unfolding and a depth--defect bound
+
+[KW transcript unfolding](KW_TRANSCRIPT_UNFOLDING.md) turns the actual deterministic KW protocol transcript tree of any supplied NNF hard-set separator into a **robust** monotone CLO. With D the maximum reached descent depth, L the number of terminal transcripts and R the reversed terminals, it has `<=2L-1<=2^(D+1)-1` nodes, `R<=2^D` local oracles and oracle union exactly the reversed-pair relation. The positive oracle overlap is at most `2^B`, where B is the maximum number of Bob/AND choices on a reached path. This is the classical KW protocol-to-formula principle with explicit oracle leaves, not an unrestricted polynomial compiler.
+
+In the explicit source CLIQUE distributional theorem's range, a supplied deterministic NNF descent must satisfy **either** `2^(D+1)-1>L0` **or** `2^D*delta>=1/16`, where `L0=n^(floor(sqrt(k))/16)` and delta is its reached-path defect. Thus zero defect forces `D>log_2(L0+1)-1`, or Omega(sqrt(k) log n) for growing k. The published A_d theorem supplies a further Bob-branching tradeoff when delta<=1/16. The universal zero-defect scan has small DAG size but may have long depth and enormous transcript count; no contradiction or unrestricted P vs NP result follows.
+
+The new standalone verifier passed locally on 18,291 exhaustive hard-domain cases (61,535 hard pairs), 474 seeded shared-DAG cases (8,989 pairs), and two explicit reversed-leaf overlap regressions. The updated source manifest contains **40** finite suites; [the evidence guide](verification/README.md) distinguishes standalone local checks from the full CI result.
+
+## Previous continuation: exact matching-prefix complexity and rectangle gluing
 
 [Matching-prefix reachability and glue](MATCHING_PREFIX_REACHABILITY_AND_GLUE.md) gives a direct source-domain calculation: for m disjoint scanned edges, `2m+k<=n`, the continuation reach relation has exact rectangle-cover number and real/nonnegative rank `A=sum_{j<=min(m,floor(k/2))} binom(m,j)`, with `A` distinct row and `2^m` distinct column neighborhoods. Its full-product superset adds at most `mk/[n(n-1)]` mass. The note also constructs robust CLOs from routing-closed arbitrary feasible rectangle families with size at most the state count plus the monotone glue cost, and proves the latter can be superpolynomial even for a polynomial cover with literal signals. Neither result supplies the unrestricted representation theorem.
 
