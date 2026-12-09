@@ -13,7 +13,7 @@ are also checked against the named repository checkpoint during publication.
 This historical report describes that checkpoint, not the later enlarged
 manifest.
 
-The current manifest contains 38 suites. Standalone local runs of the two added suites are recorded in [kw-reachability-local.json](kw-reachability-local.json) and [zero-defect-scan-local.json](zero-defect-scan-local.json). The preceding full local report remains unchanged; the new GitHub Actions run is separate evidence for the full updated manifest.
+The current manifest contains 39 suites. The latest standalone local run is recorded in [matching-prefix-local.json](matching-prefix-local.json). Standalone local runs of the two added suites are recorded in [kw-reachability-local.json](kw-reachability-local.json) and [zero-defect-scan-local.json](zero-defect-scan-local.json). The preceding full local report remains unchanged; the new GitHub Actions run is separate evidence for the full updated manifest.
 
 To reproduce the current run from the repository root:
 

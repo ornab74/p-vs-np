@@ -3,13 +3,19 @@
 Updated: 2026-12-09. This continuation starts from draft PR #1 at
 `18ccca371c4c73e9c147c0c8031879ca0236c422`.
 
-## Latest result: zero reached-path defect is not a usable invariant
+## Latest continuation: exact matching-prefix complexity and rectangle gluing
+
+[Matching-prefix reachability and glue](MATCHING_PREFIX_REACHABILITY_AND_GLUE.md) gives a direct source-domain calculation: for m disjoint scanned edges, `2m+k<=n`, the continuation reach relation has exact rectangle-cover number and real/nonnegative rank `A=sum_{j<=min(m,floor(k/2))} binom(m,j)`, with `A` distinct row and `2^m` distinct column neighborhoods. Its full-product superset adds at most `mk/[n(n-1)]` mass. The note also constructs robust CLOs from routing-closed arbitrary feasible rectangle families with size at most the state count plus the monotone glue cost, and proves the latter can be superpolynomial even for a polynomial cover with literal signals. Neither result supplies the unrestricted representation theorem.
+
+The standalone new verifier passed locally: 56 matching-prefix domains, 93,692 canonical pairs, 419,770 source mass pairs, 937 incidence systems, and 1,276 actual routed DAG constructions. The updated manifest contains 39 suites. The full prior local report remains historical; see [verification evidence](verification/README.md).
+
+## Previous result: zero reached-path defect is not a usable invariant
 
 [ZERO_KW_DEFECT_SCAN_BARRIER.md](ZERO_KW_DEFECT_SCAN_BARRIER.md) proves a linear-size, function-preserving scan wrapper for any NNF circuit separating a monotonically separable hard pair. Its deterministic descent always returns the first correctly oriented coordinate. Even the minimum reached-path defect over equivalent representations becomes zero with additive `3N` overhead.
 
 On the original CLIQUE hard sets, a polynomial-size edge-density separator has zero defect after wrapping but cannot have a polynomial-size robust zero-locality CLO in the growing source regime. This refutes the generic T7f implication, including redesigned separators. It does not refute a theorem specifically about circuits for the full CLIQUE function or establish an unrestricted lower bound. Both reachability-neighborhood widths of the density scan family must exceed `sqrt(L_0/(2s))` by the preceding exact compiler and source distributional lower bound.
 
-The standalone scan verifier passes locally; the manifest now has 38 suites. The previous 36-suite full local report remains historical. Separate local reports and remote CI evidence are described in [verification/README.md](verification/README.md).
+The standalone scan verifier passed locally; that checkpoint had 38 suites. The previous 36-suite full local report remains historical. Separate local reports and remote CI evidence are described in [verification/README.md](verification/README.md).
 
 ## Previous continuation: exact KW reachability compiler
 

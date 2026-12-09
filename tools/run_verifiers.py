@@ -54,6 +54,7 @@ VERIFIERS = (
     "kw_defect_programming_barrier.py",
     "verify_kw_reachability.py",
     "verify_zero_defect_scan.py",
+    "verify_matching_prefix_reach.py",
 )
 
 
