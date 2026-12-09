@@ -1,5 +1,7 @@
 # KW transcript unfolding: exact locality, bounded-depth conversion, and a source lower-bound tradeoff
 
+> **Later comparison:** [NATURAL_KW_CONSISTENCY_BARRIER.md](NATURAL_KW_CONSISTENCY_BARRIER.md) quantifies why the low-error reached transcript cannot be replaced by the cheap natural all-feasible-leaves condition: any negated graph-edge literal gives >3/8 natural feasible-leaf error. Exact path membership can itself require Omega(k log n) deterministic communication at a source matching-prefix gate. The bounds apply to different consistency predicates and are not interchangeable.
+
 ## Status and provenance
 
 This note makes the deterministic Karchmer--Wigderson (KW) transcript tree of

@@ -56,6 +56,8 @@ VERIFIERS = (
     "verify_zero_defect_scan.py",
     "verify_matching_prefix_reach.py",
     "verify_kw_transcript_unfolding.py",
+    "verify_kw_consistency_tradeoff.py",
+    "verify_off_promise_reduction.py",
 )
 
 

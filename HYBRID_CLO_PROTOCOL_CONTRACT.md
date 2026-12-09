@@ -1,5 +1,7 @@
 # A Hybrid CLO Contract and Elimination of Witness Oracles
 
+> **Later exact natural-feasibility bound:** [NATURAL_KW_CONSISTENCY_BARRIER.md](NATURAL_KW_CONSISTENCY_BARRIER.md) proves that any negated graph-edge leaf in the cheap natural 1/0 consistency set already incurs >3/8 feasible-leaf error on the source CLIQUE distribution for n>=2k. Restricting to actual reached paths avoids the mass but can require Omega(k log n) deterministic membership communication on a matching-prefix continuation. This is a barrier to these two specific choices, not to every consistency predicate.
+
 > **Superseding result:** [ZERO_KW_DEFECT_SCAN_BARRIER.md](ZERO_KW_DEFECT_SCAN_BARRIER.md) gives a universal linear-overhead, function-preserving zero-reached-defect wrapper, and refutes the generic hard-set-only conversion to a small robust CLO of comparable locality even when the outer circuit may be redesigned. The full CLIQUE function-specific conversion remains unproved. A useful invariant must also constrain reachability or consistency complexity.
 
 ## Status and scope
