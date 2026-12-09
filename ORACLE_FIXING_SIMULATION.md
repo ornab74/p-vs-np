@@ -177,6 +177,16 @@ Removing the unused oracle makes the difference still more explicit. The
 verifier includes this case and never identifies cover cost with actual error
 without checking that equality separately.
 
+[ORACLE_FIXING_OPTIMIZATION_COMPLEXITY.md](ORACLE_FIXING_OPTIMIZATION_COMPLEXITY.md)
+sharpens this distinction: deciding whether constants achieve a supplied exact
+rational threshold for **actual** error is NP-complete on explicitly listed
+robust CLOs, even with uniform measures, a hard union of distinct unit vectors,
+and `A_1`. A Vertex Cover reduction gives certificate cost `2/9` and actual
+optimum `1/9` on its smallest displayed gap example. This is an optimization
+problem for the supplied DAG; the constructed hard sets also have an easy
+different exact separator. The polynomial minimum-cut certificate algorithm
+above remains valid.
+
 ## 4. Finite measures and general hard domains
 
 ### Unnormalized measures

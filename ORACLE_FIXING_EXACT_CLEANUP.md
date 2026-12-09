@@ -249,3 +249,30 @@ nodes. Those lists can be exponentially large. A polynomial-size unrestricted
 representation theorem, or an independently proved polynomial repair budget,
 is still required before this exact cleanup contributes an unrestricted
 separation.
+
+## 7. What is known about the repair budget
+
+Three follow-up results delimit what this cost does and does not measure.
+
+- [Literal certificate rigidity](CLIQUE_REPAIR_CERTIFICATE_RIGIDITY.md) proves
+  that a safe term on a pure CLIQUE positive needs every clique edge, and a
+  safe clause on an exactly-`(k-1)`-partite negative needs every missing edge.
+  Each useful certificate serves only one target. The direct budget is exact
+  for the specified fresh unshared, independently safe repair trees.
+- [Shared threshold repair](SHARED_THRESHOLD_REPAIR.md) gives a polynomial-size
+  robust one-oracle CLO with exponentially small locality and exponentially
+  large `tau_cost`, yet a polynomial-size shared exact repair. Individual
+  certificates are rigid in that example too. Thus large literal-cut cost
+  cannot by itself lower-bound an arbitrary shared repair circuit.
+- [Rare negative-filter hardness](MONOCHROMATIC_NEGATIVE_CLEANUP_HARDNESS.md)
+  uses a CLIQUE vertex-duplication projection to prove that a particular tiny
+  negative family requires a large standalone monotone filter accepting all
+  positives, even with arbitrary DAG sharing. The earlier rainbow projection
+  also gives rare positive families with hard universally safe corrections.
+  These statements do not assume a cheap base circuit making exactly those
+  errors and therefore do not settle the supplied-small-base repair problem.
+
+A small value of `tau_cost` is a sufficient exact-simulation budget. A more
+compact shared repair can also suffice. Neither follows automatically from
+small probability mass, and a large value of this particular cut is not a
+general impossibility certificate.

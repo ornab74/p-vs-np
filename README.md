@@ -19,6 +19,27 @@ recorded in the [theorem ledger](THEOREM_LEDGER.md).
 
 | Result | Reference |
 |---|---|
+| On the source CLIQUE hard sets, every useful safe term needs its full clique, and every useful safe clause needs every nonedge of its negative. | [Literal repair rigidity](CLIQUE_REPAIR_CERTIFICATE_RIGIDITY.md) |
+| An explicit threshold family has an exponential optimal literal-repair cut but a polynomial shared exact repair, even though individual certificates are rigid. | [Shared threshold repair](SHARED_THRESHOLD_REPAIR.md) |
+| A rare monochromatic negative family requires a superpolynomial standalone monotone filter accepting all positive cliques; the projection lower bound allows arbitrary DAG sharing. | [Negative cleanup hardness](MONOCHROMATIC_NEGATIVE_CLEANUP_HARDNESS.md) |
+| Optimizing the actual error of constant oracle assignments is NP-complete for an explicitly supplied robust CLO, even with uniform measures and `A_1`. | [Actual-error fixing complexity](ORACLE_FIXING_OPTIMIZATION_COMPLEXITY.md) |
+
+These results distinguish a literal repair budget, the size of a shared
+repair, and the actual error of a fixed supplied circuit. Minimum cut still
+optimizes the rectangle-only certificate in polynomial time on explicit
+domains. The NP-completeness result is for exact rational actual-error
+thresholds on one-hot domains; it makes no CLIQUE-distribution or
+constant-additive approximation-hardness claim.
+
+The standalone CLIQUE repair lower bound does not assume a cheap base circuit
+making those errors. The threshold counterexample shows why a large literal
+budget alone cannot settle the shared-repair question. The unrestricted
+representation theorem remains open.
+
+## Oracle-fixing and exact-cleanup checkpoint
+
+| Result | Reference |
+|---|---|
 | A union of `R` rectangles of product mass `mu` has a weighted vertex cover of cost at most `sqrt(R*mu)`, with no overlap assumption. | [Exact rectangle cover](RECTANGLE_VERTEX_COVER.md) |
 | On separately antichain hard sides, fixing a robust CLO's oracles to constants gives an ordinary monotone circuit of no greater size and total conditional error at most `min(1,sqrt(R*mu))`. | [Oracle-fixing simulation](ORACLE_FIXING_SIMULATION.md) |
 | General domains require forced-closure locality; the nonconstant-coloring domain has an explicit correction using retained negative weights without normalization. | [Closure and distribution transfer](ORACLE_CLOSURE_LOCALITY.md) |
@@ -71,7 +92,7 @@ python tools/run_verifiers.py --report verification-results.json
 ```
 
 The same runner is used by [GitHub Actions](.github/workflows/proof-audit.yml).
-It runs 24 finite verifier suites and exits unsuccessfully if any suite fails.
+It runs 28 finite verifier suites and exits unsuccessfully if any suite fails.
 The pinning verifier covers 98,304 exhaustive small instances plus nine targeted
 regressions, including pre-existing restrictions and affine hashes. Its decision
 oracle enumerates witnesses; it is a reference checker, not a polynomial-time
@@ -101,11 +122,18 @@ candidate; it does not generate one efficiently. A protocol route also has to
 control consistency sets and every feasible bad leaf, not only the terminal of
 one deterministic descent.
 
-The new fixing theorem makes two possible follow-up obligations precise:
+The fixing theorem makes two possible follow-up obligations precise:
 approximation needs both small `R*mu` and a separately justified distributional
-lower bound, while exact simulation needs a polynomial repair-cost cut. A
+lower bound, while exact simulation needs a controlled repair, supplied for
+example by a polynomial literal-cost cut or an explicitly small shared DAG. A
 published exact-separation lower bound does not automatically supply the
 distributional hypothesis.
+
+The latest results rule out treating those quantities interchangeably. Safe
+literal rigidity does not prohibit sharing, rare exception families can still
+have hard standalone repairs, and optimizing actual fixed-circuit error is a
+different problem from computing the minimum-cut certificate. None of these
+facts constructs the missing representation from unrestricted circuits.
 
 ## Historical material
 

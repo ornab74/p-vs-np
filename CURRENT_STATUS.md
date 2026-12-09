@@ -1,20 +1,24 @@
 # Current Research Status
 
 Updated: 2026-12-09. This continuation starts from draft PR #1 at
-`74195d281926fb80fa64f52e7d30ba98901d6a45`.
+`d1bbaf454005e88f596c733bc0d8b4e045dd9308`.
 
 ## Outcome
 
-The repository now has a quantitative way to remove the local oracles of a
-supplied robust circuit. An exact weighted minimum cut chooses constants and
-certifies a same-size ordinary monotone approximation. A second construction
-repairs every remaining hard-input error, with an explicit gate-cost budget.
+The latest work resolves four questions about the oracle-fixing and exact-repair
+constructions. Source CLIQUE terms and clauses are individually rigid, but an
+explicit threshold example shows that shared computations can reduce an
+exponential literal budget to a polynomial repair. A separate CLIQUE projection
+proves hardness for specific standalone safe repairs even when sharing is
+allowed. Finally, exact optimization of the supplied circuit's actual error is
+NP-complete on an explicitly described finite model, although minimum cut still
+optimizes its rectangle-only error certificate in polynomial time.
 
-The approximation guarantee is `min(1,sqrt(R*mu))` on separately antichain hard
-sides, where error is the sum of positive and negative conditional errors.
-General domains use forced-closure locality. The exact simulation has size at
-most `s+N+tau_cost`; the repair cost can be exponential. These qualifications
-are part of the statements, not conditions supplied by the finite checks.
+These statements concern different objects and domains. The threshold and
+Vertex Cover constructions are not source CLIQUE instances. The standalone
+CLIQUE repair lower bound does not assume a cheap base approximation making the
+specified errors. None of the results constructs the missing representation
+from an unrestricted small circuit.
 
 The unrestricted separation `NP not subseteq P/poly` remains unproved. There is
 no numerical ranking rubric or research-completion scorecard in the repository.
@@ -22,6 +26,33 @@ Finite verification pass rates and the status of mathematical implications are
 reported separately.
 
 ## Latest completed statements
+
+| Topic | Current result | Scope or remaining condition |
+|---|---|---|
+| Source literal rigidity | A safe positive term contains every edge of its target clique; a safe negative clause contains every nonedge of its target source negative. Each useful certificate serves only one target. | Exact budgets for fresh unshared, independently safe DNF/CNF repairs. Negative-clause rigidity requires exactly `k-1` nonempty parts. |
+| Sharing counterexample | A robust threshold CLO has one oracle, `mu<=2^(-2t-1)` and literal cut `tau_cost=t*binom(3t,t)>=t*3^t`, but an exact shared repair of size `O(t^3)`. | Uses `N=4t,k=2t,s=t` on adjacent Hamming layers. Individual certificates are rigid too; no CLIQUE conclusion follows from this threshold example. |
+| Hard rare negative filters | For negatives monochromatic on `S`, every monotone filter accepting all positive cliques inherits residual `CLIQUE_{n-s+1,k}` hardness. Both named coloring measures have locality at most `(k-1)^(1-s)`. | Allows arbitrary DAG sharing. The superpolynomial bound uses the residual source parameter range. Does not assert a cheap base circuit making exactly these errors. |
+| Exact actual-error optimization | Choosing constants below a supplied exact rational actual-error threshold is NP-complete for explicitly listed robust CLOs, already with uniform measures, one-hot hard inputs and `A_1`. | The Vertex Cover reduction gives `error=uncovered_edges/m+selected_vertices/[n(m+1)]`. This is distinct from minimum-cut certificate optimization, equivalent-circuit minimization, and constant-additive approximation. |
+
+Proofs and executable constructions are in
+[CLIQUE_REPAIR_CERTIFICATE_RIGIDITY.md](CLIQUE_REPAIR_CERTIFICATE_RIGIDITY.md),
+[SHARED_THRESHOLD_REPAIR.md](SHARED_THRESHOLD_REPAIR.md),
+[MONOCHROMATIC_NEGATIVE_CLEANUP_HARDNESS.md](MONOCHROMATIC_NEGATIVE_CLEANUP_HARDNESS.md),
+and [ORACLE_FIXING_OPTIMIZATION_COMPLEXITY.md](ORACLE_FIXING_OPTIMIZATION_COMPLEXITY.md).
+
+The threshold example constructs actual shared DAGs. At width 64, its literal
+cut is `36,077,582,618,352`, while the displayed shared repaired DAG has 50,052
+nodes. This number is a constructed upper bound, not a minimum circuit-size
+claim. Its large-width checks sample inputs; whole-cube correctness follows
+from the proof and is exhaustively checked only on the small domains.
+
+The earlier rainbow projection also gives rare positive families requiring
+large standalone corrections that reject every source negative. Both signs
+therefore have hard safe-repair examples, without relying on unshared term or
+clause counts. This does not settle repair complexity when starting with a
+specified small base circuit.
+
+## Oracle-fixing and exact-cleanup checkpoint
 
 | Topic | Current result | Scope or remaining condition |
 |---|---|---|
@@ -72,6 +103,14 @@ restricted-CLO lower bound in Theorem 2. These established results are credited
 explicitly. Reproducing the upper construction is not presented as a new
 unrestricted lower bound.
 
+The new negative-filter projection uses that paper's Theorem 2 with no oracles
+to inherit the residual ordinary monotone lower bound. The actual-error
+optimization result reduces the standard NP-complete Vertex Cover problem,
+called Node Cover in Karp's
+[*Reducibility among Combinatorial Problems* (1972)](https://doi.org/10.1007/978-1-4684-2001-2_9).
+The reduction, the projection, and the elementary threshold recurrence are
+given explicitly; no novelty claim is made.
+
 That checkpoint makes the general oracle contract explicit, turns robustness into
 an exact finite checker with countermodels, proves the complete certificate
 formulation, and supplies the stated residual projection and covering bounds.
@@ -114,8 +153,9 @@ circuit with few NOT gates. That function-level normalization remains open.
 
 ## Verification scope
 
-The completed local run passed all 24 verifier suites, and all tools compiled.
-Run the same manifest with:
+The completed local run passed all 28 finite verifier suites, and all tools
+compiled. The runner and each executed script match their recorded SHA-256
+hashes. Reproduce that run with:
 
 ```bash
 python -m compileall -q tools
@@ -127,6 +167,19 @@ time, and returns nonzero if any suite fails. GitHub Actions uses the same
 manifest. The checks are finite reference checks, not asymptotic proofs.
 
 ### New checks
+
+| Suite | Checked finite scope |
+|---|---|
+| Source literal rigidity | Six source domains; 7,696 positive target/support pairs, 11,748 negative target/support pairs, 282 and 898 opposite-side omission witnesses, and all 144 repair families at `n=4,k=3`. Includes a non-onto counterexample. |
+| Shared threshold repair | Eight small domains, all 656 cube inputs, and 1,344 omitted-literal witnesses. Constructs three larger DAG families at widths 16, 32 and 64, with exact arithmetic and 24 selected input evaluations. |
+| Negative-filter projection | Six finite cases, 12 exact locality formulas, 12 weighted contraction/monochromatic-graph bijections, 23 positive projections, 582 onto-coloring projections, and 3,264 all-residual-graph clique-number identities. Includes non-prefix anchors, `s=1` and `N=k`. |
+| Actual-error optimization | All 71 nonempty labeled graphs on two through four vertices, 1,068 constant assignments and 346 thresholds; 12 weighted instances, 216 assignments and 58 thresholds. Checks robustness, locality, exact error formulas, certificate gaps and a different easy exact separator. |
+
+All four new notes were independently reviewed against their implementations.
+The threshold review identified one missing explicit check for the zero-fixed
+error set; that assertion was added before integration.
+
+### Retained fixing and cleanup checks
 
 | Suite | Checked finite scope |
 |---|---|
@@ -189,10 +242,12 @@ The published lower bound is `n^{Omega(sqrt(k)/d)}` under its stated locality,
 a useful exponent after accounting for `d`. A protocol route must bound
 consistency-set communication and every feasible bad leaf.
 
-The new approximation route would additionally need small `R*mu` and a
-separately proved distributional monotone lower bound. The exact cleanup route
-would need a polynomial gate-cost cut. Neither budget follows from an
-unrestricted circuit merely because its error mass is small. An exact monotone
+The approximation route would additionally need small `R*mu` and a separately
+proved distributional monotone lower bound. The exact cleanup route needs an
+explicit polynomial repair, which could be supplied by a polynomial
+gate-cost cut or a smaller shared construction. Neither follows from an
+unrestricted circuit merely because its error mass is small. A large literal
+cut is not by itself a general circuit lower bound, and an exact monotone
 separation lower bound must not be treated as a distributional one.
 
 The canonical ledger keeps T7b, T7f, T7ac and T10 open or unestablished. The
