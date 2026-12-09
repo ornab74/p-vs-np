@@ -1,104 +1,78 @@
-# Sharp A_d overlap exponent and exact Bob-side cost of zero-defect scans
+# Corrected A_d source exponent and exact Bob-side scan costs
 
-## Scope and external theorem audit
+> **Correction to the December 9 checkpoint:** The previously asserted
+> `n^{Omega(sqrt(k/d))}` and its `B>=log_2(k)-O(1)` consequence are
+> **withdrawn as proof-supported claims**. The 2018 journal statement
+> displays that exponent, but its displayed proof supports
+> `n^{Omega(sqrt(k)/d)}`, which is also the theorem's form in the
+> December 2019 revised arXiv version. See
+> [ORACLE_SUPPORT_SPARSIFICATION_AND_EXPONENT_AUDIT.md](ORACLE_SUPPORT_SPARSIFICATION_AND_EXPONENT_AUDIT.md).
+> The **exact scan-depth and Bob-decision theorem in Section 2 is
+> unaffected**.
 
-This note audits the strength of the **published** Krajíček--Oliveira
-monotone-CLO lower bound and derives a sharper consequence for the
-transcript-unfolding construction in
-[KW_TRANSCRIPT_UNFOLDING.md](KW_TRANSCRIPT_UNFOLDING.md).
-It also gives an exact combinatorial evaluation of the worst-case KW
-depth and Bob-decision count for a full edge-coordinate scan on the
-source CLIQUE hard sets, independently of its edge ordering.
+## Scope and primary-source discrepancy
 
-The published exponent is **sqrt(k/d)**, not sqrt(k)/d.
-The latter is a weaker valid consequence for d>=1, but it unnecessarily
-loses a square root when applied to d=2^B. The original theorem is in
-Krajíček--Oliveira, *On monotone circuits with local oracles and clique
-lower bounds*, CJTCS 2018, Theorem 1.2(1):
-https://cjtcs.cs.uchicago.edu/articles/2018/1/contents.html
-and the published text:
-https://www.karlin.mff.cuni.cz/~krajicek/monotone.pdf
+The source monotone-CLO lower bound is Theorem 1.2(1) of
+Krajíček--Oliveira (Chicago Journal of Theoretical Computer Science,
+2018). Its printed journal statement has the stronger d-dependence
+`sqrt(k/d)`. However, the displayed proof on page 15 bounds
+`(s+1)^(d+1)>=n^{Omega(sqrt(k))}` and explicitly uses
+`s>=n^{Omega(sqrt(k)/d)}`. The later revised preprint, arXiv
+1704.06241v3 (December 2019), Theorem 2(1), states the latter.
+The stronger printed claim has not been independently verified here.
 
-**Published input theorem.** For sufficiently large n, in the range
+- Journal, Theorem 1.2(1) p.4 and proof p.15:
+  https://www.dcs.warwick.ac.uk/~igorcarb/documents/papers/KO18.pdf
+- Revised version, Theorem 2(1) and Section 4:
+  https://arxiv.org/html/1704.06241v3
 
-    5 <= k <= n^(1/4),
+We use the conservative, proof-supported source lower bound for
+robust CLIQUE CLOs with locality <=1/16 and A_d, in the range
+5<=k<=n^(1/4):
 
-a robust monotone CLO on pure k-cliques versus exactly-(k-1)-partite
-negative graphs, with union locality mu<=1/16 and positive-side overlap
-condition A_d, has size
+    size >= n^(c sqrt(k)/d),                              (1)
 
-    size >= n^(c sqrt(k/d))                                    (1)
+with a positive unspecified source-theorem constant c and
+sufficiently large source parameters. No explicit numeric c
+is claimed. The mathematical theorem may be stronger than its
+displayed proof, but the prior upgrade was not justified by
+that proof.
 
-for an asymptotic positive constant c from the published lower bound.
-No explicit numerical value for c is assumed in this note. The theorem
-is a result about **monotone circuits with restricted local oracles**,
-not unrestricted Boolean circuits.
+In the last sentence of source Section 4 the expression e^d*s
+uses **e for the number of oracle inputs**, not Euler's
+constant. It must not be misread as exp(d)*s.
 
-## 1. The sharpened KW transcript theorem
+## 1. Supported KW transcript consequence
 
-Let C be a supplied NNF AND/OR DAG separating the source hard sets.
-Fix a first-eligible deterministic KW descent. Write:
+Let D be maximum reached descent depth, B maximum number of
+Bob/AND choices on a reached path, and delta reached-path
+orientation defect on the source pure-clique × onto-coloring
+product measure. The exact KW transcript compiler builds a
+robust monotone CLO with at most 2^(D+1)-1 nodes, locality
+delta, and overlap at most d=2^B.
 
-- D = maximum number of descent moves on a reached hard pair;
-- B = maximum number of Bob/AND choices on a reached hard pair;
-- delta = probability of reversed terminal literals under the source
-  uniform-clique x onto-coloring product distribution.
+If delta<=1/16, (1) implies
 
-The exact transcript compiler of
-[KW_TRANSCRIPT_UNFOLDING.md](KW_TRANSCRIPT_UNFOLDING.md)
-constructs a robust CLO with:
+    2^(D+1)-1 >= n^(c sqrt(k)/2^B),
 
-    size T <= 2^(D+1)-1,
-    locality mu = delta,
-    positive oracle overlap at most d = 2^B.
+and therefore
 
-Consequently, when delta<=1/16, Theorem (1) gives
+    BOXED: D+1 >= c (sqrt(k)/2^B) log_2(n).             (2)
 
-    2^(D+1)-1 >= n^(c sqrt(k/2^B)),
+For D<=C log_2(n), this gives
 
-and hence the **stronger** asymptotic depth--Bob branching bound
+    BOXED: B >= (1/2) log_2(k)-log_2((C+1)/c).          (3)
 
-    BOXED: D+1 >= c sqrt(k/2^B) log_2(n).                     (2)
+Thus logarithmic-depth, low-defect deterministic source NNF
+descents still require Omega(log k) Bob choices, but the
+coefficient 1 in the previous `log_2(k)-O(1)` statement
+is **not** justified by the source proof. No unrestricted
+circuit lower bound follows.
 
-The prior local presentation had the weaker exponent
-sqrt(k)/2^B; (2) uses the published sqrt(k/d) dependence and
-improves that by a factor 2^(B/2) when B>0.
-
-In particular, if a family of descents has maximum depth
-
-    D <= C log_2(n)
-
-for a fixed constant C>0, then for n>=2,
-
-    (C+1) log_2(n) >= D+1
-                        >= c sqrt(k/2^B) log_2(n).
-
-Solving for B gives
-
-    BOXED: B >= log_2(k) - 2 log_2((C+1)/c).                  (3)
-
-Thus in any growing-k source family of **logarithmic-depth,
-low-defect** deterministic NNF descents, Bob must make at least
-log_2(k)-O_C(1) AND choices on some reached path. A proof with
-B=o(log k) and D=O(log n) would contradict the published
-monotone-CLO lower bound, provided its locality is <=1/16.
-The constant in O_C(1) depends on the theorem's asymptotic c
-and on the selected depth constant C.
-
-Formula (2) does not assume that the original DAG is small.
-It applies to a **specific supplied descent** after unfolding,
-and is not an unrestricted size lower bound.
-
-If delta=0, the unfolded construction has **no oracle sources**,
-so the stronger promise A_1 holds vacuously. The source ordinary
-monotone lower bound then already forces
-
-    D+1 = Omega(sqrt(k) log n),
-
-regardless of B. This zero-defect conclusion was previously
-established through the explicit distributional bound; (2)
-is most informative for small **positive** delta when an
-oracle overlap parameter is actually needed.
+If delta=0, the converted formula has zero oracle sources,
+so the stronger ordinary-monotone argument separately gives
+D=Omega(sqrt(k) log n). This conclusion is unchanged by the
+d-dependence correction.
 
 ## 2. Exact depth and Bob decisions of the universal scan
 
@@ -182,8 +156,10 @@ for n=4,k=3 and eight orders each for six additional source
 domains through n=8,k=4. For every tested order it constructs
 the explicit last-edge collision coloring and checks that the
 maxima achieve (4). It also tests large constructed witnesses
-for n=50,k=8 and n=200,k=20, plus the correct dependence of
-sqrt(k/d) on d=2^B.
+for n=50,k=8 and n=200,k=20, plus a finite arithmetic comparison of the distinct expressions
+sqrt(k/d) and sqrt(k)/d. The latter is the conservative
+source-proof dependence. Arithmetic comparisons alone do not
+validate either asymptotic lower bound.
 
 The completed local run checked 768 edge orders, 680,000 hard
 pair descents, 400 larger constructed worst cases, and
@@ -200,9 +176,9 @@ from a polynomial-size **full CLIQUE function** circuit to a
 polynomial-size robust source CLO with simultaneously suitable
 locality and positive overlap. An exact transcript compiler
 with exponential transcript size does not establish it.
-The sharper exponent in (2) is a necessary condition for
-particular low-defect, low-depth representations, and the
-scan theorem measures one reason why size-only normalization
-cannot satisfy it. Either a new source-specific compression
+The proof-supported weaker bound in (2) still constrains
+particular low-defect, low-depth representations, while the
+scan theorem measures why size-only normalization cannot
+control their transcript complexity. Either a new source-specific compression
 theorem or an alternative unrestricted circuit lower bound
 is required.

@@ -59,6 +59,7 @@ VERIFIERS = (
     "verify_kw_consistency_tradeoff.py",
     "verify_off_promise_reduction.py",
     "verify_source_bob_depth.py",
+    "verify_oracle_support_tail.py",
 )
 
 

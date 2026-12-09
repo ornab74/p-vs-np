@@ -15,9 +15,25 @@ recorded in the [theorem ledger](THEOREM_LEDGER.md).
 - [Canonical theorem ledger](THEOREM_LEDGER.md)
 - [Formal layered language and corrected same-length extraction](FORMAL_LAYERED_LANGUAGE.md)
 
-## Latest continuation: sharpened source A_d branching and exact zero-defect scan depth
+## Latest continuation: corrected source bound and accepting-support tails
 
-[SOURCE_BOB_BRANCHING_DEPTH_AUDIT.md](SOURCE_BOB_BRANCHING_DEPTH_AUDIT.md) cross-checks the primary Krajicek--Oliveira 2018 theorem and tightens the existing transcript consequence to the **published** exponent `n^{Omega(sqrt(k/d))}`. With `d=2^B` and reached-path defect at most `1/16`, this gives `D+1=Omega(sqrt(k/2^B) log n)`; consequently a logarithmic-depth low-defect source NNF descent requires `B>=log_2 k-O(1)` Bob/AND choices. This improves the earlier weaker `sqrt(k)/2^B` dependence and is a restricted descent theorem, not an unrestricted circuit bound.
+[The new proof and source-exponent audit](ORACLE_SUPPORT_SPARSIFICATION_AND_EXPONENT_AUDIT.md) identifies a meaningful disagreement: the **2018 journal CLO theorem statement** prints `n^{Omega(sqrt(k/d))}`, but its displayed **proof** and the later **2019 revised arXiv theorem** support only `n^{Omega(sqrt(k)/d)}`. The earlier upgrade of the KW Bob-branching consequence was therefore **withdrawn**. For logarithmic-depth low-defect descents the supported bound is `B>=0.5 log_2(k)-O(1)`, rather than the unsupported coefficient one. The exact universal-scan depth identity remains unchanged. The source's `e^d*s` notation uses e for **oracle count**, not Euler's constant.
+
+The positive result is a **no-extra-gate accepting-support sparsification**: given any choice of a sufficient subset K(u) of forced oracle ones for each positive, restrict each oracle's positive promise to those u which choose it. The supplied DAG remains robust, oracle union locality cannot increase, and overlap on u becomes exactly |K(u)|. To clip support at d>=1, one exceptional oracle on the high-support positives × all negatives gives robust A_d with size at most s+2 and exact locality `nu_K+zeta_d<=mu+Pr_U(|K(u)|>d)`.
+
+Combining this with the existing explicit directional source bound yields a stronger **high-probability** result for minimum accepting supports. If `n>=2^256`, `5<=k<=n^(1/4)`, `ell=floor(sqrt k)`, `s<=n^(ell/16)`, and `mu<=1/16`, then for R used oracles and any d,
+
+```
+Pr_U[w_*(u)<=d] <= min(1, 1/4 + (sum_{j<=d} binom(R,j))*n^(-ell/16-3/4)).
+```
+
+For any fixed exponent a and s<=n^a with growing k, d=floor(ell/[64(a+1)]) gives `Pr_U[w_*>d]>=3/4-n^(-3ell/64-3/4)`. Thus **almost three quarters** of positive source cliques need Omega(sqrt k) oracle ones *actually sufficient for acceptance*; this is not merely raw promise overlap. It still does not construct a useful CLO from unrestricted full CLIQUE circuits.
+
+The new [finite verifier](tools/verify_oracle_support_tail.py) passes locally on 840 random robust mixed-support domains, 3,360 clipped variants, 1,258 nontrivial mixed tails, a real finite CLIQUE source domain, and 19,974 independent exact rational quantile checks. The configured runner now has **44** suites. Corrected ledger entries are T7bx, T7cc, and T7ce--T7ci. Neither finite checks nor these restricted-model theorems prove P!=NP.
+
+## Superseded checkpoint: journal-statement exponent and exact zero-defect scan depth
+
+**Historical claim withdrawn:** This checkpoint incorrectly upgraded the cited KO exponent to `sqrt(k/d)` using its 2018 journal statement. The journal proof and revised 2019 version support only `sqrt(k)/d`. The corrected transcript consequence is `D+1=Omega((sqrt(k)/2^B) log n)` and `B>=0.5 log_2 k-O(1)` for logarithmic-depth, low-defect descents. The exact worst-case universal-scan depth and Bob-count identities below remain proved; see [the source-exponent audit](ORACLE_SUPPORT_SPARSIFICATION_AND_EXPONENT_AUDIT.md).
 
 For any fixed order of all `N=binom(n,2)` graph edges, the universal zero-defect scan has **exact** worst-case `D=N+binom(k,2)` and `B=binom(k,2)` on the pure-clique versus onto-multipartite source hard sets. A clique containing the last ordered edge and a negative coloring colliding only that edge attain equality. This precisely exhibits the huge transcript cost concealed by the scan's linear DAG size, for every fixed ordering.
 

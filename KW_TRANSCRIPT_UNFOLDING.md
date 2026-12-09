@@ -212,16 +212,20 @@ transcript CLO satisfies A_{2^B}, the source theorem gives the
 corresponding lower bound on its size. A conservative asymptotic
 form from the cited theorem is
 
-    2L-1 >= n^(Omega(sqrt(k/2^B))),                      (2)
+    2L-1 >= n^(Omega(sqrt(k)/2^B)),                      (2)
 
 and hence
 
-    D+1 = Omega(sqrt(k/2^B)*log_2(n)).
+    D+1 = Omega((sqrt(k)/2^B)*log_2(n)).
 
-This is the **published** exponent sqrt(k/d) from KO Theorem 1.2(1),
-with d=2^B. The earlier weaker sqrt(k)/d summary loses an unnecessary
-square root in d; the corrected consequence and the exact scan-depth
-witnesses are in [SOURCE_BOB_BRANCHING_DEPTH_AUDIT.md](SOURCE_BOB_BRANCHING_DEPTH_AUDIT.md).
+**Source-version correction:** The 2018 journal theorem statement prints
+sqrt(k/d), but the displayed proof yields sqrt(k)/d, matching the
+December 2019 revised arXiv v3 theorem. We use only this conservative,
+proof-supported dependence with d=2^B. See
+[ORACLE_SUPPORT_SPARSIFICATION_AND_EXPONENT_AUDIT.md](ORACLE_SUPPORT_SPARSIFICATION_AND_EXPONENT_AUDIT.md).
+The exact universal-scan depths in
+[SOURCE_BOB_BRANCHING_DEPTH_AUDIT.md](SOURCE_BOB_BRANCHING_DEPTH_AUDIT.md)
+remain valid.
 
 The Ω-constant is the one in the source theorem; no explicit numerical
 constant is asserted here. In particular, if B is bounded and k grows,

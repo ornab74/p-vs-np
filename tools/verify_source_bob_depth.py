@@ -96,15 +96,18 @@ def stress_large(n,k,seed):
     return 200
 
 
-def verify_source_exponent():
+def compare_source_version_exponents():
     cases=0
     for k in [5,8,16,64,256,1024]:
         for B in range(0,20):
             d=2**B
-            sharp=sqrt(k/d)
-            weak=sqrt(k)/d
-            assert sharp+1e-15>=weak
-            assert abs(sharp/weak - sqrt(d))<=1e-8*max(1,sqrt(d))
+            # Algebraic contrast only: journal theorem statement versus
+            # revised arXiv theorem and the journal's displayed proof.
+            # The numeric comparison does NOT prove the stronger bound.
+            journal=sqrt(k/d)
+            proof_supported=sqrt(k)/d
+            assert journal+1e-15>=proof_supported
+            assert abs(journal/proof_supported-sqrt(d))<=1e-8*max(1,sqrt(d))
             cases+=1
     # log-depth conditional algebra check for arbitrary c>0 is symbolic in note
     return cases
@@ -128,10 +131,10 @@ def main():
         print(f'n={n},k={k}: all {y} orderings attain B={c},D={NN+c}; '+
               f'{x} exhaustive hard pairs, {neg} negative graphs')
     extra=stress_large(50,8,42042)+stress_large(200,20,42220)
-    parameters=verify_source_exponent()
+    parameters=compare_source_version_exponents()
     print(f'Checks: {orders} orderings, {pairs} full hard pairs, '+
           f'{extra} explicit large constructions, {parameters} exponent comparisons')
-    print('PASS: sharp source branching B=binom(k,2), depth N+binom(k,2), and cited A_d exponent')
+    print('PASS: sharp source branching B=binom(k,2), depth N+binom(k,2), and source-version exponent comparison (not a proof of stronger claim)')
 
 
 if __name__=='__main__':

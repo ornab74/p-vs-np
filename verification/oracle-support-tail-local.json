@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "scope": "Standalone Python 3.13.5 finite reference verifier; does not establish source asymptotics or P versus NP.",
+  "file": "tools/verify_oracle_support_tail.py",
+  "local_source_sha256": "421d2bb304907b86a5f7b0f6e7ec04ee4cb5bb21ab9fbaff93e1b8f32640eb5f",
+  "expected_git_blob": "3d8bb3ad544465f9f970e7e0653ab3c3dc691785",
+  "compiled": true,
+  "exit_code": 0,
+  "checks": {
+    "source_cliques": 10,
+    "source_negatives": 15,
+    "source_oracle_inputs": 19,
+    "random_mixed_support_domains": 840,
+    "robust_clipped_variants": 3360,
+    "nontrivial_partial_tails": 1258,
+    "exact_rational_quantile_checks": 19974
+  },
+  "stdout": "Redundant raw-overlap normalization (locality before/after): (Fraction(3, 8), Fraction(1, 4))\nCLIQUE source n=5,k=3: positives, negatives, oracles, tail thresholds (10, 15, 19, [(1, 6, '61/75'), (2, 3, '101/150'), (3, 0, '8/15')])\nMixed-support finite instances: domains, robust clippings, nontrivial partial tails (840, 3360, 1258)\nExact rational quantile inequalities 19974\nPASS: support sparsification, exception-oracle locality, source examples and quantiles\n",
+  "provenance": "Script source blob is SHA-1 Git blob of tested bytes. The separate GitHub CI executes the complete 44-suite manifest after publication."
+}
