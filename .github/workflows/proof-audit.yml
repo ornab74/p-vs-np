@@ -1,0 +1,30 @@
+name: Proof audit verifiers
+
+on:
+  pull_request:
+  push:
+    branches:
+      - agent/capacity-wide-proof-audit
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile verifier sources
+        run: python -m compileall -q tools
+
+      - name: Run all finite verifiers and counterexample regressions
+        run: python tools/run_verifiers.py --report verification-results.json

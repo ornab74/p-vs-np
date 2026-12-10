@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "scope": "Standalone finite reference verifier, not a full-suite run and not a P vs NP proof",
+  "file": "tools/verify_bidirectional_oracle.py",
+  "sha256": "f36ff75a3b1996298a07326d1958827114d6c2019bcffaa0d7230b8c9f362750",
+  "git_blob": "ba54c672bebc07f0f0f01b07930bac4f789c3567",
+  "python": "3.13.5",
+  "exit_code": 0,
+  "compilation": "passed",
+  "coverage": {
+    "random_robust_DAGs": 450,
+    "source_CLIQUE_guard_DAGs": 3,
+    "two_sided_clips": 6795,
+    "both_exception_sides_nonempty": 1744,
+    "strict_locality_reductions": 823
+  },
+  "stdout": "PASS: 450 random + 3 source CLIQUE DAGs, 6795 two-sided clipping checks\n1744 two-sided nonempty exceptional cases; 823 strict locality reductions\nOne-positive fixture: minimum cardinality yields locality 1; a size-two support yields 0\n"
+}

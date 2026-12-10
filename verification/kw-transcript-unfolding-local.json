@@ -1,0 +1,10 @@
+{
+  "scope": "Standalone finite verifier of KW transcript unfolding, not a full-manifest run or an unrestricted complexity separation.",
+  "file": "tools/verify_kw_transcript_unfolding.py",
+  "sha256": "a71425cde78016a2b4b315f8cdf027e8e18c39af1af4863483b7bbc66e907ed7",
+  "git_blob": "f78bed382a126fb0984ee4699146e96e5a91b950",
+  "python": "3.13.5",
+  "exit_code": 0,
+  "compilation": "passed",
+  "stdout": "exhaustive (18291, 61535, 10782)\nrandom (474, 8989)\nnegative (1, 2, 2)\nPASS\n"
+}

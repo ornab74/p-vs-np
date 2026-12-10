@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "scope": "Standalone finite reference verifier; NOT a full manifest run or proof of P versus NP.",
+  "file": "tools/verify_kw_consistency_tradeoff.py",
+  "sha256": "9db56596cea2ee14e81c91262ebbffdd85c07e42d1f6571883406055c19fcacb",
+  "git_blob": "0e4d60b9b25676115b2e1914672bf7764e596974",
+  "python": "3.13.5",
+  "exit_code": 0,
+  "compilation": "passed",
+  "coverage": {
+    "source_graph_pairs": 77735,
+    "canonical_relation_entries": 114676,
+    "fooling_diagonals": 806,
+    "canonical_relations": 32,
+    "redundant_wrapper_pairs": 28
+  },
+  "stdout": "Natural source mass n=4 k=3: single reversed literal 2/7; 28 graph pairs, 6 edges, 14 nonconstant colorings\nNatural source mass n=5 k=3: single reversed literal 28/75; 150 graph pairs, 10 edges, 30 nonconstant colorings\nNatural source mass n=6 k=3: single reversed literal 64/155; 620 graph pairs, 15 edges, 62 nonconstant colorings\nNatural source mass n=7 k=3: single reversed literal 64/147; 2205 graph pairs, 21 edges, 126 nonconstant colorings\nNatural source mass n=8 k=3: single reversed literal 400/889; 7112 graph pairs, 28 edges, 254 nonconstant colorings\nNatural source mass n=8 k=4: single reversed literal 1045/1932; 67620 graph pairs, 28 edges, 6558 nonconstant colorings\nRedundant-negation wrapper: path defect=0, natural error=2/7, 28 pairs\nPath membership: 32 canonical relations, 114676 entries, 806 diagonal fooling pairs, max log bound 8\nPASS: natural feasible-leaf mass and deterministic reached-path communication tradeoff\n"
+}

@@ -1,0 +1,10 @@
+{
+  "scope": "Standalone finite verifier; not a full manifest run or asymptotic proof.",
+  "file": "tools/verify_kw_reachability.py",
+  "sha256": "57a5dfc3313db3c9f2c8e7302bfeb501b611818ac8967d6344dfa27db17a5771",
+  "git_blob": "9a020db8cab6467e0ef93782a6231c58e8fe9f37",
+  "python": "3.13.5",
+  "exit_code": 0,
+  "compilation": "passed",
+  "stdout": "Equality wrappers: 5460 hard pairs, 21840 full-cube evaluations\nGeneral compiler: 454 hard-domain cases, 2921 hard pairs, both row and column variants\nDiagonal cover: 6684 group assignments\nPASS: exact reachability-locality compiler and exponential defect-cover obstruction\n"
+}

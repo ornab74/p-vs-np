@@ -1,0 +1,15 @@
+{
+  "scope": "Standalone finite checks only; no unrestricted circuit lower bound or independent review",
+  "file": "tools/verify_hazard_restrictions.py",
+  "python": "3.13.5",
+  "sha256": "489a60edc2d70f15aeae17f2c353b94dbe2ef101eff806053d212e98d64c23b6",
+  "git_blob_sha": "cd3bf950e8426c5ffdfcec3d339c81c48b7526a4",
+  "exit_code": 0,
+  "counts": {
+    "restriction_inequalities": 110,
+    "selector_inequalities": 44,
+    "selector_partial_assignments": 288,
+    "sound_mask_graphs": 14880,
+    "zero_profile_inequalities": 19776
+  }
+}

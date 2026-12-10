@@ -1,0 +1,16 @@
+{
+  "scope": "Standalone finite checks, not an asymptotic proof or external review",
+  "file": "tools/verify_maximal_gap_family.py",
+  "python": "3.13.5",
+  "sha256": "5848ce6afe7d06733aae61d8f39e7de3b8f501451c02286f4ce5d08f92183c27",
+  "git_blob_sha": "9937af56ad3a8de3712f81d240f80bac296f2bfc",
+  "exit_code": 0,
+  "counts": {
+    "adaptive_coupling_checks": 4096,
+    "downward_cube_cases": 4624,
+    "forbidden_edge_checks": 1000,
+    "maximal_gap_graphs": 124,
+    "point_patch_comparisons": 270400,
+    "single_edge_clique_witnesses": 83536
+  }
+}

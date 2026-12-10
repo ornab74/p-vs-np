@@ -1,0 +1,16 @@
+{
+  "scope": "Standalone finite combinatorial regression checks; no SDP solver, unrestricted lower bound or external mathematical review.",
+  "file": "tools/verify_frozen_invariants.py",
+  "python": "3.13.5",
+  "sha256": "6e8e5073840f41ca5dfc13a817ece353f12be5554dafe87dadbfb89c2c6010e9",
+  "git_blob_sha": "7ba371861002d3670320515c5904a3950c2bb9f0",
+  "exit_code": 0,
+  "counts": {
+    "deletion_cases": 1350,
+    "full_projection_cases": 45,
+    "gadget_cases": 7,
+    "order_embedding_checks": 180,
+    "position_projection_cases": 4306
+  },
+  "note": "An earlier version timed out on large expanded clique-number searches; the final locally executed version uses structural and lifted-witness checks for larger inputs."
+}

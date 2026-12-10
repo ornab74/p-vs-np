@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "scope": "Standalone finite check of source branching and exponent, not a full-manifest run or a P-versus-NP proof.",
+  "file": "tools/verify_source_bob_depth.py",
+  "python": "3.13.5",
+  "sha256": "7cdb695d37636f9f8482c64059c82077142e40c72427f57dd1d1376ee4f42408",
+  "git_blob": "0b38268d0b42878a56f6aad3689f687d8b238b1c",
+  "compilation": "passed",
+  "exit_code": 0,
+  "coverage": {
+    "edge_orders": 768,
+    "enumerated_full_hard_pairs": 680000,
+    "large_constructed_witnesses": 400,
+    "finite_exponent_checks": 120
+  },
+  "statement": "For any fixed edge ordering, source scan Dmax=N+binom(k,2), Bmax=binom(k,2). Published KO exponent sqrt(k/d) compared to weaker sqrt(k)/d.",
+  "stdout": "n=4,k=3: all 720 orderings attain B=3,D=9; 20160 exhaustive hard pairs, 7 negative graphs\nn=5,k=3: all 8 orderings attain B=3,D=13; 1200 exhaustive hard pairs, 15 negative graphs\nn=6,k=3: all 8 orderings attain B=3,D=18; 4960 exhaustive hard pairs, 31 negative graphs\nn=6,k=4: all 8 orderings attain B=6,D=21; 10800 exhaustive hard pairs, 90 negative graphs\nn=7,k=3: all 8 orderings attain B=3,D=24; 17640 exhaustive hard pairs, 63 negative graphs\nn=7,k=4: all 8 orderings attain B=6,D=27; 84280 exhaustive hard pairs, 301 negative graphs\nn=8,k=4: all 8 orderings attain B=6,D=34; 540960 exhaustive hard pairs, 966 negative graphs\nChecks: 768 orderings, 680000 full hard pairs, 400 explicit large constructions, 120 exponent comparisons\nPASS: sharp source branching B=binom(k,2), depth N+binom(k,2), and cited A_d exponent\n"
+}

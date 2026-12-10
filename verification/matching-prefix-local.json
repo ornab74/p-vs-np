@@ -1,0 +1,10 @@
+{
+  "scope": "Standalone finite verifier; not a full manifest run or asymptotic proof.",
+  "file": "tools/verify_matching_prefix_reach.py",
+  "sha256": "80312395586cb1a9e1c7d019c2ae247b47a45475f7c83aedba66cfb3765ccf64",
+  "git_blob": "bc76bb390c539038eb108fc19890ba8b92292e74",
+  "python": "3.13.5",
+  "exit_code": 0,
+  "compilation": "passed",
+  "stdout": "Matching prefix: 56 domains, 93692 canonical hard pairs\nOnto mass n=5, k=3, m=1: excess=7/50, bound=3/20\nOnto mass n=6, k=3, m=1: excess=3/31, bound=1/10\nOnto mass n=7, k=3, m=2: excess=62/441, bound=1/7\nOnto mass n=6, k=4, m=1: excess=1/9, bound=2/15\nOnto mass n=8, k=4, m=2: excess=149/1127, bound=1/7\nMass: 419770 positive/coloring pairs\nGlue: 937 covering incidence systems, 8620 admissible pointwise evaluations\nRouting: 1276 actual compiled DAGs, 236 strict feasible-cover locality expansions\nPASS: exact matching-prefix complexity, approximate mass, and incidence glue\n"
+}

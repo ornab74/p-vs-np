@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "scope": "Standalone finite reference verifier; NOT a full manifest run or proof of P versus NP.",
+  "file": "tools/verify_off_promise_reduction.py",
+  "sha256": "6f9ff4aed6c38b793c6296a5869d72c5def3b24e26d54c9fb85ca7e615364ed3",
+  "git_blob": "f0ae833a28702eb2d1eb792dff58ebe5ef02d2ca",
+  "python": "3.13.5",
+  "exit_code": 0,
+  "compilation": "passed",
+  "coverage": {
+    "source_pure_cliques": 220,
+    "source_onto_multipartite_graphs": 2047,
+    "exhaustive_formulas": 4096,
+    "satisfiable_formulas": 3772,
+    "unsatisfiable_formulas": 324,
+    "additional_formulas": 300
+  },
+  "stdout": "Exhaustive source classifier comparison: 220 pure cliques and 2047 onto-coloring graphs\nExhaustive three-clause formulas: 4096, SAT=3772, UNSAT=324\nAdditional larger formulas: 300, all SAT iff k-CLIQUE\nReduction outputs: marker+isolate, n polynomial, k<=n^(1/4); disjoint from source U,V\nTwo polynomial unrestricted classifiers agree on U,V and disagree on every reduction image\nPASS: off-promise reduction barrier\n"
+}
