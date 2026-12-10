@@ -1,5 +1,7 @@
 # Off-promise isolation in a padded SAT-to-CLIQUE reduction
 
+> **Stronger later barrier:** [CLIQUE_CLOSURE_AND_FINITE_AUDIT_BARRIER.md](CLIQUE_CLOSURE_AND_FINITE_AUDIT_BARRIER.md) applies the classical theta/Tardos separator to the entire monotone closures and gives a finite-transcript patch on maximal clique-free high-chromatic graphs. Whole closure correctness, global monotonicity, vertex symmetry alone, or polynomial deterministic black-box answer checks do not establish full CLIQUE correctness. The patch is not asserted to be invariant or to fool all random seeds.
+
 ## Scope and claim
 
 A standard NP-hardness reduction into CLIQUE need not send any input into

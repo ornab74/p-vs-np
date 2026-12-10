@@ -1,5 +1,7 @@
 # Black-Box Audits Cannot Bound Circuit Syntax
 
+> **Stronger later barrier:** [CLIQUE_CLOSURE_AND_FINITE_AUDIT_BARRIER.md](CLIQUE_CLOSURE_AND_FINITE_AUDIT_BARRIER.md) applies the classical theta/Tardos separator to the entire monotone closures and gives a finite-transcript patch on maximal clique-free high-chromatic graphs. Whole closure correctness, global monotonicity, vertex symmetry alone, or polynomial deterministic black-box answer checks do not establish full CLIQUE correctness. The patch is not asserted to be invariant or to fool all random seeds.
+
 ## Statement
 
 Let an audit be any randomized procedure whose interaction with a candidate implementation consists only of choosing inputs and observing the output bit of the Boolean function computed by that implementation. The procedure may be adaptive, may transform instances, and may use verified witnesses, but it does not inspect the circuit graph.

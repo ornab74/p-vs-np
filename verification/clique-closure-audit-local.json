@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "scope": "Standalone finite combinatorial and exact rational certificate regression; not a full manifest run or polynomial-time SDP solver.",
+  "file": "tools/verify_clique_closure_audit.py",
+  "python": "3.13.5",
+  "sha256": "d2c3b80424c0c813271f946e750304610f84bb97bacdb15ddfacdd4ad23afc20",
+  "git_blob": "3fddba9eb56a947dd341cb55a5b1ab4cfe9c7ce3",
+  "compilation": "passed",
+  "exit_code": 0,
+  "coverage": {
+    "closure_cases": 3208,
+    "closure_positive": 728,
+    "closure_negative": 2468,
+    "closure_gap": 12,
+    "maximal_gap_families": 20,
+    "maximal_gap_instances": 119,
+    "single_edge_maximality_checks": 2101,
+    "rational_theta_certificates": 44,
+    "matrix_support_dual_checks": 6314,
+    "compensation_cover_edge_checks": 40960,
+    "threshold_grid_cases": 75,
+    "patch_constructions": 36,
+    "adaptive_answers": 864,
+    "cube_values": 671744,
+    "patch_cover_comparisons": 4997120,
+    "added_gates": 6465
+  },
+  "stdout": "Closure identities: 3208 graph/parameter cases; 728 positive, 2468 negative, 12 gap\nMaximal gap graphs: 20 families, 119 distinct instances, 2101 single-edge maximality checks\nRational theta certificates: 44 joined/padded graphs, 6314 matrix support/dual checks\nMonotone error compensation: 40960 cover-edge comparisons\nNonuniform threshold-grid fixtures: 75\nAudit patching: 36 actual guard constructions, 864 adaptive answers, 671744 cube values, 4997120 cover comparisons, 6465 added gates\nPASS: clique/coloring closure, exact gap certificates and deterministic audit obstruction\n"
+}

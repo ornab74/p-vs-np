@@ -1,5 +1,7 @@
 # Barrier to a Universal Monotone Compression Theorem
 
+> **Stronger later barrier:** [CLIQUE_CLOSURE_AND_FINITE_AUDIT_BARRIER.md](CLIQUE_CLOSURE_AND_FINITE_AUDIT_BARRIER.md) applies the classical theta/Tardos separator to the entire monotone closures and gives a finite-transcript patch on maximal clique-free high-chromatic graphs. Whole closure correctness, global monotonicity, vertex symmetry alone, or polynomial deterministic black-box answer checks do not establish full CLIQUE correctness. The patch is not asserted to be invariant or to fool all random seeds.
+
 ## Purpose
 
 The repaired program needs a theorem converting a small unrestricted Boolean circuit for a monotone target into a small monotone circuit, or into a small monotone circuit with local oracles. This note records why no such theorem can hold merely from monotonicity of the computed function.

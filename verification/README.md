@@ -1,6 +1,6 @@
 # Finite proof-audit verification evidence
 
-The configured full source verifier runner now contains **50 suites**.
+The configured full source verifier runner now contains **51 suites**.
 The historical [latest-results.json](latest-results.json) records the old
 36-suite local execution, not the current manifest. An additional
 [32-suite checkpoint](checkpoints/18ccca371c4c73e9c147c0c8031879ca0236c422.json)
@@ -12,7 +12,10 @@ The 48-suite run on `93d1f1c` [completed successfully](https://github.com/ornab7
 
 The [49-suite run on `3463c97`](https://github.com/ornab74/p-vs-np/actions/runs/48392773631) completed successfully. The expanded 50-suite run is tracked separately.
 
+The [50-suite run on `86c17fc`](https://github.com/ornab74/p-vs-np/actions/runs/48489457174) completed successfully. The expanded 51-suite run is tracked separately.
+
 The latest **standalone local** reports are:
+- [Whole clique/coloring closure and finite semantic audit barrier](clique-closure-audit-local.json)
 - [Uniform guarded approximation and adaptive fixing](uniform-guard-approximation-local.json)
 - [Oracle frontiers, mixed-gate certificates and joint profile compatibility](oracle-frontier-profile-barrier-local.json)
 - [Negative rejection saturation and negative-overlap bounds](negative-rejection-saturation-local.json)
