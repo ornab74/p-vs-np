@@ -1,5 +1,7 @@
 # A Distributional Monotone Bound on the Source CLIQUE Measures
 
+> **Subsequent guarded extension:** [UNIFORM_GUARDED_SUNFLOWER_APPROXIMATION.md](UNIFORM_GUARDED_SUNFLOWER_APPROXIMATION.md) obtains simultaneous directional exceptional sets for mixed graph/oracle circuits with an explicit guard-group width parameter W. The ordinary estimates remain unchanged; per-fixing errors cannot in general be substituted into a graph-dependent oracle fixing without accounting for the simultaneous quantifier.
+
 ## Status and attribution
 
 The exact-separation lower bound alone does not imply a distributional one.

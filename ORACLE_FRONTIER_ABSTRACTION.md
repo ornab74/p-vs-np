@@ -1,5 +1,7 @@
 # Oracle frontier abstraction and mixed-gate certificate budgets
 
+> **Subsequent approximation direction:** [UNIFORM_GUARDED_SUNFLOWER_APPROXIMATION.md](UNIFORM_GUARDED_SUNFLOWER_APPROXIMATION.md) gives uniform-in-oracle-assignment directional errors when the distinct guarded coefficient groups have bounded width. Small source CLOs of locality <=1/16 must have superpolynomial width in this scheme. Exact mixed-product and adaptive-fixing counterexamples explain why small DAG size and small per-fixing errors cannot supply the bound automatically.
+
 ## Status and scope
 
 This note gives an exact abstraction theorem for a **supplied robust

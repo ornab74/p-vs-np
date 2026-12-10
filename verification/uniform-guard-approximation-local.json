@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "scope": "Standalone finite verification only; not full manifest, asymptotic proof, or independent review.",
+  "file": "tools/verify_uniform_guard_approximation.py",
+  "python": "3.13.5",
+  "sha256": "ae687a789e87f497e1506cfc20ca2a92c4848dbf9730f9afb4bf9949a807f700",
+  "git_blob": "1d5ded731b0ecfec0b49a93cb7b19503dbe3dfc2",
+  "compilation": "passed",
+  "exit_code": 0,
+  "coverage": {
+    "mixed_DAGs": 144,
+    "discarded_sets": 778,
+    "sunflower_replacements": 147,
+    "mixed_gate_vector_evaluations": 7626240,
+    "robust_source_CLOs": 40,
+    "source_hard_pairs": 101464,
+    "source_gate_vector_evaluations": 4071776,
+    "pure_guard_minimal_supports": 16,
+    "adaptive_domains": 6,
+    "fixed_assignments": 168,
+    "onto_colorings": 67208,
+    "adaptive_failures": 14632,
+    "product_width_circuits": 9,
+    "product_width_root_labels": 137,
+    "diagonal_matrix_entries": 5271
+  },
+  "stdout": "Uniform labelled approximation: {'circuits': 144, 'drops': 778, 'flowers': 147, 'gate_vectors': 7626240, 'actual_losses': 304, 'actual_gains': 125} ; pure-guard fixture: 16 minimal supports, W=1\nRobust source guard circuits: {'circuits': 40, 'hard_pairs': 101464, 'gate_vectors': 4071776}\nAdaptive matching n=6,q=2: adaptive error=3/31, largest fixed error=3/31\nAdaptive matching n=8,q=2: adaptive error=39/127, largest fixed error=15/127\nAdaptive matching n=8,q=3: adaptive error=41/483, largest fixed error=25/966\nAdaptive matching n=10,q=2: adaptive error=255/511, largest fixed error=9/73\nAdaptive matching n=10,q=3: adaptive error=181/933, largest fixed error=301/9330\nAdaptive matching n=12,q=2: adaptive error=1343/2047, largest fixed error=255/2047\nMatching tests: {'fixed_assignments': 168, 'domains': 6, 'onto_colorings': 67208, 'adaptive_failures': Fraction(14632, 1)}\nExact product-width barrier: {'diagonal_matrix_entries': 5271, 'circuits': 9, 'distinct_root_labels': 137}\nPASS: uniform guarded approximation and adaptive-fixing barrier\n"
+}
