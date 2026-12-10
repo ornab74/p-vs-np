@@ -15,7 +15,15 @@ recorded in the [theorem ledger](THEOREM_LEDGER.md).
 - [Canonical theorem ledger](THEOREM_LEDGER.md)
 - [Formal layered language and corrected same-length extraction](FORMAL_LAYERED_LANGUAGE.md)
 
-## Latest continuation: exact frozen invariants and helper-circuit lower bounds
+## Latest continuation: one-sided hazard elimination and restriction amplification
+
+[ONE_SIDED_HAZARD_RESTRICTIONS.md](ONE_SIDED_HAZARD_RESTRICTIONS.md) formalizes research idea 299 and gives a quantitative induced-subgraph bound on any supplied unrestricted full-CLIQUE circuit. The classical lower-literal-endpoint extraction converts definite acceptance of every partial clique certificate to exact monotone CLIQUE. Partial definite acceptance can be amplified by vertex permutations. For alpha_r the fraction of pure clique certificates stably accepted after isolating <=r outside vertices, alpha_r<=((s+1)(ln binom(m,k)+2)/L(m,k))*binom(n-k,m-k)/binom(n-k-r,m-k). Using Blasiok--Meierhoefer CCC 2025 Corollary 5, k=ceil(log_2 n), polynomial circuit size, and r<=n/(log_2 n)^(1+epsilon) for fixed epsilon>0, this fraction is n^-Omega_epsilon(log log n).
+
+A refined zero-profile bound distinguishes outside vertices touched by zero edges crossing the clique and remaining outside zero edges. For budgets c=n/k^(1+epsilon) and d=n^2/k^(3+2epsilon) it gives the same negligible fraction. A separate counting barrier shows a deterministic list of ell witnesses can stably include the original clique across all completions of at most ell pure clique certificates without extra zeros; stable witness selection is not stable acceptance. Syntactic tautology padding defeats bounds for arbitrary supplied representations, and the existence of an equivalent efficient sufficiently stable representation remains unproved. No complexity separation follows.
+
+The previous [53-suite CI](https://github.com/ornab74/p-vs-np/actions/runs/48493742513) passed. The new standalone checker passed 14,880 sound-mask graph checks, 110 restriction inequalities, 19,776 exact zero-profile inequalities, 288 selector partial-assignment cases and 44 selector inequalities. The manifest now contains 54 suites; these finite checks do not prove asymptotic statements. No independent mathematical review or literature priority claim is made.
+
+## Previous continuation: exact frozen invariants and helper-circuit lower bounds
 
 [FROZEN_INVARIANT_CLIQUE_PROJECTION.md](FROZEN_INVARIANT_CLIQUE_PROJECTION.md) gives a monotone coordinate projection of every n-vertex k-CLIQUE instance, k>=11, into a connected diameter-two graph H at threshold K=k+1. The position expansion has k independent parts and clique number min(k,omega(G)); join a universal vertex to its disjoint union with r+1 five-cycle-join gadgets. The output has m=n*k+(r+1)*(k+14)+1 vertices, omega(H)=K-1 or K according to the exact original answer, chi(H)=K+4, and theta(complement(H))=K-11+5sqrt(5). Thus the exact invariant level-set promise is NP-hard. Any deletion of at most r vertices leaves one gadget intact, so these exact invariant values stay constant except for subtracting one when the universal vertex is deleted.
 
