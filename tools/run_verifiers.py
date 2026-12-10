@@ -68,6 +68,7 @@ VERIFIERS = (
     "verify_uniform_guard_approximation.py",
     "verify_clique_closure_audit.py",
     "verify_maximal_gap_family.py",
+    "verify_frozen_invariants.py",
 )
 
 

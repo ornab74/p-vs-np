@@ -15,7 +15,19 @@ recorded in the [theorem ledger](THEOREM_LEDGER.md).
 - [Canonical theorem ledger](THEOREM_LEDGER.md)
 - [Formal layered language and corrected same-length extraction](FORMAL_LAYERED_LANGUAGE.md)
 
-## Latest continuation: whole-closure separation, vertex symmetry, and finite semantic audit barrier
+## Latest continuation: exact frozen invariants and helper-circuit lower bounds
+
+[FROZEN_INVARIANT_CLIQUE_PROJECTION.md](FROZEN_INVARIANT_CLIQUE_PROJECTION.md) gives a monotone coordinate projection of every n-vertex k-CLIQUE instance, k>=11, into a connected diameter-two graph H at threshold K=k+1. The position expansion has k independent parts and clique number min(k,omega(G)); join a universal vertex to its disjoint union with r+1 five-cycle-join gadgets. The output has m=n*k+(r+1)*(k+14)+1 vertices, omega(H)=K-1 or K according to the exact original answer, chi(H)=K+4, and theta(complement(H))=K-11+5sqrt(5). Thus the exact invariant level-set promise is NP-hard. Any deletion of at most r vertices leaves one gadget intact, so these exact invariant values stay constant except for subtracting one when the universal vertex is deleted.
+
+A fan-in-two monotone graph DAG, even with arbitrary helper computations depending solely on exact theta and chromatic-number values for fixed bounded-deletion subsets (or adaptive invariant-only queries), becomes an ordinary monotone circuit by fixing the helpers on the projection. Its size satisfies s+2>=n^Omega(sqrt(k)); for r=0 and k=floor(n^(1/4)), this is exp(Omega(m^(1/10)*log(m))). For robust local oracles promised on the projected source hard sets, coordinate pullback preserves locality, both overlaps, and robustness under every admissible interpretation, so the revised source theorem transfers s+2>=n^Omega(sqrt(k)/d) at locality <=1/16 and maximum positive overlap d. These are restricted-model bounds, not an unrestricted lower bound. Graph-dependent deletion-set descriptions or arbitrary negated raw coordinates are not free helper inputs.
+
+The previous [52-suite run](https://github.com/ornab74/p-vs-np/actions/runs/48492408403) completed successfully. The new locally executed checker passed 4,306 exhaustive small position cases, 45 larger structural projection cases, 7 gadget checks, 1,350 bounded-deletion checks, and 180 order-embedding checks. The final checker replaces a timed-out large exhaustive search with direct structural and witness checks. It does not implement a theta solver. The updated runner lists 53 suites. No independent mathematical review or P vs NP proof is claimed.
+
+## Previous continuation: quadratic maximal gap family and randomized audit barrier
+
+[MAXIMAL_GAP_FAMILY_AND_RANDOMIZED_AUDIT.md](MAXIMAL_GAP_FAMILY_AND_RANDOMIZED_AUDIT.md) gives a fixed-label family of 2^((1/8-o(1))*n^2) maximal K_k-free graphs with theta(complement)>=k. Its downward closure has an O(N)-gate monotone guard but variable-only CNF correction requires one clause per member. Fixed single-point patches yield randomized exact-audit query lower bounds for the enlarged promise; the analogous full-CLIQUE polynomial-size result is conditional on a supplied small full-CLIQUE circuit. The same note gives an exact disjoint-union projection into theta>=k and chi>=k. These results were published in commit db7e3f4; the 52-suite CI passed.
+
+## Previous continuation: whole-closure separation, vertex symmetry, and finite semantic audit barrier
 
 [CLIQUE_CLOSURE_AND_FINITE_AUDIT_BARRIER.md](CLIQUE_CLOSURE_AND_FINITE_AUDIT_BARRIER.md) applies the classical Lovasz-theta/Tardos barrier to the entire monotone closures of the source sets: the positive closure is all graphs containing K_k, and the negative closure is all (k-1)-colorable graphs. Theta's sandwich and the edge-count correction give total globally monotone uniform-P separators. A reduction of an NP-hard language to that closure promise would itself imply P=NP. This is not an unconditional impossibility claim.
 
